@@ -34,6 +34,7 @@ export function HeroSection() {
                 <h1 className="text-3xl font-bold tracking-tight text-[#F8F8F8] sm:text-5xl">
                   <GlitchText
                     text={portfolioData.profile.shortName}
+                    targetLockOnHover
                     className="neon-text-glow text-[#00F815]"
                   />
                 </h1>

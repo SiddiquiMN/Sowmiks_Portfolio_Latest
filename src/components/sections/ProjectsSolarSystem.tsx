@@ -261,9 +261,12 @@ export function ProjectsSolarSystem({
 
         {/* Large Highlighted Orbital Space Viewport */}
         <div
+          onClick={() => {
+            if (selectedIndex !== null) setSelectedIndex(null);
+          }}
           className={`relative w-full overflow-hidden rounded-md border border-[#00F815]/35 bg-[#020503] shadow-[inset_0_0_50px_rgba(0,248,21,0.06)] ${
             selectedProject
-              ? "aspect-[16/10] min-h-[380px] sm:min-h-[450px]"
+              ? "aspect-[16/10] min-h-[380px] cursor-pointer sm:min-h-[450px]"
               : "aspect-[16/8.6] min-h-[420px] sm:min-h-[540px]"
           }`}
           style={{
@@ -351,9 +354,10 @@ export function ProjectsSolarSystem({
                   planetRefs.current[idx] = el;
                 }}
                 type="button"
-                onClick={() =>
-                  setSelectedIndex((prev) => (prev === idx ? null : idx))
-                }
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedIndex((prev) => (prev === idx ? null : idx));
+                }}
                 onMouseEnter={() => {
                   hoverRef.current = true;
                 }}
