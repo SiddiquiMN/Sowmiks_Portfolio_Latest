@@ -25,9 +25,9 @@ export function HudCard({
       )}
     >
       {/* Folder Tab Row */}
-      <div className="relative z-10 -mb-px flex items-end justify-between">
-        <div className="flex min-w-0 items-end">
-          <div className="flex h-7 max-w-full items-center gap-2 rounded-tl-md border-t border-l border-[#00F815]/45 bg-[#070D0A] px-3.5 font-mono text-[11px] font-medium tracking-widest text-[#03E6F2] uppercase transition-colors group-hover:border-[#00F815]/80">
+      <div className="relative z-10 -mb-px flex items-end justify-between gap-2">
+        <div className="flex min-w-0 flex-1 items-end">
+          <div className="flex h-7 min-w-0 items-center gap-1.5 rounded-tl-md border-t border-l border-[#00F815]/45 bg-[#070D0A] px-2.5 font-mono text-[10px] font-medium tracking-widest text-[#03E6F2] uppercase transition-colors group-hover:border-[#00F815]/80 sm:gap-2 sm:px-3.5 sm:text-[11px]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#00F815] shadow-[0_0_6px_#00F815]" />
             <span className="truncate">{label ?? "DIR_NODE"}</span>
           </div>
@@ -58,7 +58,7 @@ export function HudCard({
       <div
         className={twMerge(
           clsx(
-            "relative flex-1 rounded-tr-lg rounded-b-lg border border-[#00F815]/35 bg-[#070D0A]/95 p-6 shadow-[0_0_24px_rgba(0,248,21,0.06)] transition-all duration-300 group-hover:border-[#00F815]/80 group-hover:shadow-[0_0_28px_rgba(0,248,21,0.14)]",
+            "relative flex-1 rounded-tr-lg rounded-b-lg border border-[#00F815]/35 bg-[#070D0A]/95 p-4 shadow-[0_0_24px_rgba(0,248,21,0.06)] transition-all duration-300 group-hover:border-[#00F815]/80 group-hover:shadow-[0_0_28px_rgba(0,248,21,0.14)] sm:p-6",
             className
           )
         )}

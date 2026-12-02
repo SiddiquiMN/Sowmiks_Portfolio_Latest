@@ -53,7 +53,7 @@ export function ProjectsGrid() {
   return (
     <section
       id="projects"
-      className="relative z-10 mx-auto max-w-[1380px] px-4 py-16 sm:px-8"
+      className="relative z-10 mx-auto max-w-[1380px] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
@@ -118,7 +118,7 @@ export function ProjectsGrid() {
       {viewMode === "orbit" ? (
         <ProjectsSolarSystem onInspectProject={setSelectedProject} />
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((project) => (
           <HudCard
             key={project.id}
@@ -160,7 +160,7 @@ export function ProjectsGrid() {
                 ))}
               </div>
 
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#00F815]/15 pt-3.5 font-mono text-[10px] sm:text-[11px]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#00F815]/15 pt-3.5 font-mono text-[10px] sm:flex-nowrap sm:text-[11px]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {project.githubUrl ? (
                     <a
@@ -216,7 +216,7 @@ export function ProjectsGrid() {
               <MatrixRain className="z-0 opacity-75" />
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative z-10 w-full max-w-2xl"
+                className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto"
               >
                 <HudCard
                   label={`PROJECT_INSPECTOR // ${selectedProject.category}`}

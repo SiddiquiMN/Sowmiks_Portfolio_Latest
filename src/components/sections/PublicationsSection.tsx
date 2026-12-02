@@ -6,7 +6,7 @@ export function PublicationsSection() {
   return (
     <section
       id="publications"
-      className="relative z-10 mx-auto max-w-[1380px] px-4 py-16 sm:px-8"
+      className="relative z-10 mx-auto max-w-[1380px] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mb-8 inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
         <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
@@ -17,9 +17,13 @@ export function PublicationsSection() {
         </h2>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
-        {portfolioData.publications.map((pub) => (
-          <HudCard key={pub.id} label={`${pub.publisher} · ${pub.date}`}>
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {portfolioData.publications.map((pub, idx) => (
+          <HudCard
+            key={pub.id}
+            label={`${pub.publisher} · ${pub.date}`}
+            wrapperClassName={idx === 2 ? "md:col-span-2 lg:col-span-1" : undefined}
+          >
             <BookOpen className="mb-3 h-5 w-5 text-[#03E6F2]" />
             <h3 className="font-mono text-sm leading-snug font-semibold text-[#F8F8F8]">
               {pub.title}
@@ -32,10 +36,10 @@ export function PublicationsSection() {
                 href={`https://doi.org/${pub.doi}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-[#00F815] transition-colors hover:text-[#03E6F2]"
+                className="mt-4 inline-flex items-center gap-1.5 break-all font-mono text-xs text-[#00F815] transition-colors hover:text-[#03E6F2]"
               >
                 DOI: {pub.doi}
-                <ExternalLink className="h-3 w-3" />
+                <ExternalLink className="h-3 w-3 shrink-0" />
               </a>
             ) : null}
           </HudCard>

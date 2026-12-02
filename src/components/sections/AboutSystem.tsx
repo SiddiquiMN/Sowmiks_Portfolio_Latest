@@ -6,7 +6,7 @@ export function AboutSystem() {
   return (
     <section
       id="about"
-      className="relative z-10 mx-auto max-w-[1380px] px-4 py-16 sm:px-8"
+      className="relative z-10 mx-auto max-w-[1380px] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mb-8 inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
         <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
@@ -17,7 +17,7 @@ export function AboutSystem() {
         </h2>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <HudCard label="EDUCATION_HISTORY">
           <GraduationCap className="mb-3 h-6 w-6 text-[#00F815]" />
           <div className="space-y-4">
@@ -64,7 +64,10 @@ export function AboutSystem() {
           </div>
         </HudCard>
 
-        <HudCard label="ENGINEERING_FOCUS">
+        <HudCard
+          label="ENGINEERING_FOCUS"
+          wrapperClassName="md:col-span-2 lg:col-span-1"
+        >
           <Cpu className="mb-3 h-6 w-6 text-[#00F815]" />
           <h3 className="font-mono text-base font-semibold text-[#F8F8F8]">
             Production Backend &amp; Quality

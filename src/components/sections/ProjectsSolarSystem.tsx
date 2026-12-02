@@ -264,10 +264,8 @@ export function ProjectsSolarSystem({
           onClick={() => {
             if (selectedIndex !== null) setSelectedIndex(null);
           }}
-          className={`relative w-full overflow-hidden rounded-md border border-[#00F815]/35 bg-[#020503] shadow-[inset_0_0_50px_rgba(0,248,21,0.06)] ${
-            selectedProject
-              ? "aspect-[16/10] min-h-[380px] cursor-pointer sm:min-h-[450px]"
-              : "aspect-[16/8.6] min-h-[420px] sm:min-h-[540px]"
+          className={`relative aspect-[1000/540] w-full overflow-hidden rounded-md border border-[#00F815]/35 bg-[#020503] shadow-[inset_0_0_50px_rgba(0,248,21,0.06)] ${
+            selectedProject ? "cursor-pointer" : ""
           }`}
           style={{
             backgroundImage:
@@ -325,7 +323,9 @@ export function ProjectsSolarSystem({
           >
             <div
               className={`relative flex items-center justify-center rounded-full ${
-                selectedProject ? "h-16 w-16" : "h-20 w-20 sm:h-24 sm:w-24"
+                selectedProject
+                  ? "h-10 w-10 sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+                  : "h-11 w-11 sm:h-18 sm:w-18 lg:h-24 lg:w-24"
               }`}
             >
               <div
@@ -374,7 +374,7 @@ export function ProjectsSolarSystem({
                 }}
                 className="group/planet absolute flex cursor-pointer flex-col items-center focus:outline-none"
               >
-                <span className="relative flex items-center justify-center">
+                <span className="relative flex scale-[0.58] items-center justify-center sm:scale-[0.82] lg:scale-100">
                   {isSelected ? (
                     <span
                       aria-hidden="true"
@@ -401,10 +401,10 @@ export function ProjectsSolarSystem({
                 </span>
 
                 <span
-                  className={`mt-1.5 hidden rounded border px-2 py-0.5 font-mono text-[10px] whitespace-nowrap transition-colors sm:block ${
+                  className={`mt-1 rounded border px-1.5 py-0.5 font-mono text-[8px] whitespace-nowrap transition-colors sm:mt-1.5 sm:px-2 sm:text-[10px] ${
                     isSelected
-                      ? "border-[#00F815] bg-[#010302]/95 font-semibold text-[#00F815] shadow-[0_0_10px_rgba(0,248,21,0.3)]"
-                      : "border-[#00F815]/30 bg-[#010302]/90 text-[#D0DBD5] group-hover/planet:border-[#03E6F2] group-hover/planet:text-[#03E6F2]"
+                      ? "block border-[#00F815] bg-[#010302]/95 font-semibold text-[#00F815] shadow-[0_0_10px_rgba(0,248,21,0.3)]"
+                      : "hidden border-[#00F815]/30 bg-[#010302]/90 text-[#D0DBD5] group-hover/planet:border-[#03E6F2] group-hover/planet:text-[#03E6F2] sm:block"
                   }`}
                 >
                   {SHORT_NAMES[project.id] ?? project.title}
@@ -415,7 +415,7 @@ export function ProjectsSolarSystem({
         </div>
 
         {/* Quick Node Selector Strip */}
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
           {projects.map((project, idx) => (
             <button
               key={project.id}
@@ -423,7 +423,7 @@ export function ProjectsSolarSystem({
               onClick={() =>
                 setSelectedIndex((prev) => (prev === idx ? null : idx))
               }
-              className={`cursor-pointer border px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
+              className={`cursor-pointer truncate border px-2 py-1.5 text-left font-mono text-[10px] transition-colors sm:px-2.5 sm:text-[11px] ${
                 idx === selectedIndex
                   ? "border-[#00F815] bg-[#00F815]/20 font-semibold text-[#00F815] shadow-[0_0_10px_rgba(0,248,21,0.2)]"
                   : "border-[#00F815]/25 bg-[#010302] text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#03E6F2]"

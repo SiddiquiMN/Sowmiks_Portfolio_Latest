@@ -86,7 +86,7 @@ export function ContactTerminal() {
   return (
     <section
       id="contact"
-      className="relative z-10 mx-auto max-w-[1380px] px-4 py-16 sm:px-8"
+      className="relative z-10 mx-auto max-w-[1380px] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mb-8 inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
         <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
@@ -97,10 +97,10 @@ export function ContactTerminal() {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
         <HudCard
           label="DIRECT_CHANNELS"
-          wrapperClassName="lg:col-span-5"
+          wrapperClassName="md:col-span-5"
           className="flex flex-col justify-between space-y-5"
         >
           <div className="space-y-4">
@@ -165,7 +165,7 @@ export function ContactTerminal() {
 
         <HudCard
           label="SECURE_TRANSMISSION"
-          wrapperClassName="lg:col-span-7"
+          wrapperClassName="md:col-span-7"
         >
           <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
             {/* Honeypot anti-spam input */}

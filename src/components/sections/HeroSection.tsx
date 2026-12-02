@@ -11,37 +11,37 @@ import { InteractiveCLI } from "@/components/sections/InteractiveCLI";
 
 export function HeroSection() {
   return (
-    <section className="relative z-10 mx-auto max-w-[1380px] px-4 pt-10 pb-16 sm:px-8 lg:pt-14">
-      <div className="grid items-stretch gap-8 lg:grid-cols-12">
+    <section className="relative z-10 mx-auto max-w-[1380px] px-4 pt-8 pb-12 sm:px-8 sm:pt-10 sm:pb-16 lg:pt-14">
+      <div className="grid items-stretch gap-6 md:grid-cols-12 md:gap-8">
         <motion.div
           initial={{ opacity: 1, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35 }}
-          className="flex min-w-0 lg:col-span-7"
+          className="flex min-w-0 md:col-span-7"
         >
           <HudCard
             label="SYSTEM_OVERVIEW"
             wrapperClassName="w-full"
-            className="flex flex-col justify-between space-y-6"
+            className="flex flex-col justify-between space-y-5 sm:space-y-6"
           >
-            <div className="space-y-5">
-              <p className="inline-flex items-center gap-2 border border-[#00F815]/40 bg-[#010302] px-3 py-1 font-mono text-xs text-[#00F815]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-[#00F815]" />
-                BACKEND DEVELOPER @ ENDOWTECH
+            <div className="space-y-4 sm:space-y-5">
+              <p className="inline-flex max-w-full items-center gap-2 border border-[#00F815]/40 bg-[#010302] px-2.5 py-1 font-mono text-[10px] text-[#00F815] sm:px-3 sm:text-xs">
+                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#00F815]" />
+                <span className="truncate">BACKEND DEVELOPER @ ENDOWTECH</span>
               </p>
 
-              <div className="space-y-2.5">
-                <h1 className="text-3xl font-bold tracking-tight text-[#F8F8F8] sm:text-5xl">
+              <div className="space-y-2 sm:space-y-2.5">
+                <h1 className="text-[26px] leading-tight font-bold tracking-tight text-[#F8F8F8] sm:text-4xl lg:text-5xl">
                   <GlitchText
                     text={portfolioData.profile.shortName}
                     targetLockOnHover
                     className="neon-text-glow text-[#00F815]"
                   />
                 </h1>
-                <p className="text-xl font-semibold text-[#F8F8F8] sm:text-2xl">
+                <p className="text-lg font-semibold text-[#F8F8F8] sm:text-xl lg:text-2xl">
                   {portfolioData.profile.role}
                 </p>
-                <p className="font-mono text-xs tracking-wide text-[#03E6F2]">
+                <p className="font-mono text-[11px] tracking-wide text-[#03E6F2] sm:text-xs">
                   {portfolioData.profile.tagline}
                 </p>
               </div>
@@ -82,7 +82,7 @@ export function HeroSection() {
           initial={{ opacity: 1, scale: 0.99 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.35 }}
-          className="mx-auto flex w-full max-w-[390px] min-w-0 lg:col-span-5 lg:max-w-none"
+          className="mx-auto flex w-full max-w-[390px] min-w-0 md:col-span-5 md:max-w-none"
         >
           <HudCard
             label="IDENTITY_PROFILE"
