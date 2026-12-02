@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# M N Alam Siddiqui — Developer Portfolio
 
-## Getting Started
+A modern, cybersecurity-inspired full-stack software engineering portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, **MySQL**, and **Nodemailer**.
 
-First, run the development server:
+## Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This portfolio showcases backend & full-stack engineering work, ERP systems, SQA & security assessments, peer-reviewed IEEE/Springer Nature research publications, and technical leadership—built with a responsive folder-style HUD interface over a binary Matrix digital rain canvas.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lenis Smooth Scroll, Lucide React
+- **Backend API:** Next.js Route Handlers (`/api/contact`)
+- **Database:** MySQL (`mysql2/promise`) — compatible with local XAMPP (`portfolio_messages`) and cloud MySQL providers (TiDB Cloud, Aiven, Railway)
+- **Email Service:** Nodemailer via Gmail SMTP
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Key Features
 
-## Learn More
+- **Folder-Style HUD Design & Binary Matrix Rain:** Custom folder-tab cards (`HudCard`), highlighted `0`/`1` canvas rain (`MatrixRain`), and smooth Lenis scroll navigation.
+- **Interactive System Shell:** Built-in CLI supporting `help`, `whoami`, `education`, `experience`, `ls projects`, `skills`, `publications`, and `contact`.
+- **Career, Education & Research:** Highlights Backend Developer experience at EndowTech, Ministry of Defence, Grameenphone, academic credentials (MIST, Adamjee Cantonment College & Public School), and IEEE / Springer Nature publications.
+- **Software & SQA Portfolio Inspector:** Category-filtered project cards with repository links, live demos, and an interactive folder detail modal.
+- **Contact Backend (`POST /api/contact`):** Validates submissions, stores message logs with timestamps in MySQL (`portfolio_messages.contact_messages`), and sends email notifications via Gmail SMTP.
 
-To learn more about Next.js, take a look at the following resources:
+## Local Setup (XAMPP / MySQL)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create the MySQL database in XAMPP (`portfolio_messages`) or import [`database/schema.sql`](./database/schema.sql).
+3. Copy `.env.example` to `.env.local` and configure your database and Gmail App Password (`SMTP_PASS`):
+   ```env
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=portfolio_messages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_USER=siddiqui.work26@gmail.com
+   SMTP_PASS=your-16-char-gmail-app-password
+   CONTACT_TO_EMAIL=siddiqui.work26@gmail.com
+   ```
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+## Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Designed for one-click deployment on **Vercel** with a free cloud MySQL database (such as TiDB Cloud Serverless or Aiven) using `DATABASE_URL`, `DB_SSL=true`, and Gmail SMTP environment variables.
