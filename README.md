@@ -1,52 +1,62 @@
-# M N Alam Siddiqui — Developer Portfolio
+# Developer Portfolio — Cybersecurity & Orbital HUD
 
-A modern, cybersecurity-inspired full-stack software engineering portfolio built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, **Lenis**, **MySQL**, and **Nodemailer**.
+A modern, cybersecurity-inspired full-stack developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lenis**, **MySQL**, and **Nodemailer**.
 
-## Overview
+## Screenshots
 
-This portfolio showcases backend & full-stack engineering work, ERP systems, SQA & security assessments, peer-reviewed IEEE/Springer Nature research publications, and technical leadership—built with a responsive folder-style HUD interface over a binary Matrix digital rain canvas.
+### Hero Overview & Interactive CLI
+![Hero Overview](./docs/screenshots/hero-overview.png)
+
+### Interactive Cyber Solar System Project Showcase
+![Orbital Project System](./docs/screenshots/solar-system-projects.png)
 
 ## Tech Stack
 
 - **Frontend:** Next.js 16, React 19, TypeScript, Tailwind CSS v4, Framer Motion, Lenis Smooth Scroll, Lucide React
 - **Backend API:** Next.js Route Handlers (`/api/contact`)
-- **Database:** MySQL (`mysql2/promise`) — compatible with local XAMPP (`portfolio_messages`) and cloud MySQL providers (TiDB Cloud, Aiven, Railway)
-- **Email Service:** Nodemailer via Gmail SMTP
+- **Database:** MySQL (`mysql2/promise`)
+- **Email Service:** Nodemailer (SMTP)
 
 ## Key Features
 
-- **Folder-Style HUD Design & Binary Matrix Rain:** Custom folder-tab cards (`HudCard`), highlighted `0`/`1` canvas rain (`MatrixRain`), and smooth Lenis scroll navigation.
-- **Interactive System Shell:** Built-in CLI supporting `help`, `whoami`, `education`, `experience`, `ls projects`, `skills`, `publications`, and `contact`.
-- **Career, Education & Research:** Highlights Backend Developer experience at EndowTech, Ministry of Defence, Grameenphone, academic credentials (MIST, Adamjee Cantonment College & Public School), and IEEE / Springer Nature publications.
-- **Software & SQA Portfolio Inspector:** Category-filtered project cards with repository links, live demos, and an interactive folder detail modal.
-- **Contact Backend (`POST /api/contact`):** Validates submissions, stores message logs with timestamps in MySQL (`portfolio_messages.contact_messages`), and sends email notifications via Gmail SMTP.
+- **Orbital Solar System & Folder Grid:** Interactive tilted elliptical orbit showcase for projects with pause/play/step controls, live detail panel, folder inspector modal, and switchable category-filtered Folder Grid view.
+- **Cyberpunk Folder HUD & Binary Matrix Rain:** Custom folder-tab card components over a high-contrast `0`/`1` Matrix canvas background.
+- **Interactive System CLI:** Built-in terminal shell supporting quick navigation commands (`help`, `whoami`, `education`, `experience`, `ls projects`, `skills`, `publications`, `contact`, `clear`).
+- **Smooth Scrolling:** Lenis-powered wheel and anchor navigation with `prefers-reduced-motion` support and Back-to-Top controls.
+- **Contact Backend (`POST /api/contact`):** Validates form inputs, stores submissions in MySQL, and sends SMTP email notifications.
 
-## Local Setup (XAMPP / MySQL)
+## Getting Started
 
-1. Install dependencies:
+1. **Install dependencies:**
    ```bash
    npm install
    ```
-2. Create the MySQL database in XAMPP (`portfolio_messages`) or import [`database/schema.sql`](./database/schema.sql).
-3. Copy `.env.example` to `.env.local` and configure your database and Gmail App Password (`SMTP_PASS`):
+
+2. **Database setup:**
+   Create a MySQL database and import [`database/schema.sql`](./database/schema.sql) (or configure your cloud MySQL URL).
+
+3. **Configure environment variables:**
+   Copy `.env.example` to `.env.local` and fill in your credentials:
    ```env
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_USER=root
-   DB_PASSWORD=
-   DB_NAME=portfolio_messages
+   DB_USER=your_db_user
+   DB_PASSWORD=your_db_password
+   DB_NAME=your_database_name
+   DB_SSL=false
 
    SMTP_HOST=smtp.gmail.com
    SMTP_PORT=465
-   SMTP_USER=siddiqui.work26@gmail.com
-   SMTP_PASS=your-16-char-gmail-app-password
-   CONTACT_TO_EMAIL=siddiqui.work26@gmail.com
+   SMTP_USER=your-email@example.com
+   SMTP_PASS=your-app-password
+   CONTACT_TO_EMAIL=your-email@example.com
    ```
-4. Run the development server:
+
+4. **Run locally:**
    ```bash
    npm run dev
    ```
 
 ## Deployment
 
-Designed for one-click deployment on **Vercel** with a free cloud MySQL database (such as TiDB Cloud Serverless or Aiven) using `DATABASE_URL`, `DB_SSL=true`, and Gmail SMTP environment variables.
+Compatible with full-stack Next.js hosting platforms (such as Vercel) using `DATABASE_URL` with a managed/cloud MySQL database and SMTP environment variables.

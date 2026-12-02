@@ -58,7 +58,7 @@ export function HudCard({
       <div
         className={twMerge(
           clsx(
-            "relative flex-1 rounded-tr-lg rounded-b-lg border border-[#00F815]/35 bg-[#070D0A]/96 p-6 shadow-[0_0_24px_rgba(0,248,21,0.06)] transition-all duration-300 group-hover:border-[#00F815]/80 group-hover:shadow-[0_0_28px_rgba(0,248,21,0.14)]",
+            "relative flex-1 rounded-tr-lg rounded-b-lg border border-[#00F815]/35 bg-[#070D0A]/95 p-6 shadow-[0_0_24px_rgba(0,248,21,0.06)] transition-all duration-300 group-hover:border-[#00F815]/80 group-hover:shadow-[0_0_28px_rgba(0,248,21,0.14)]",
             className
           )
         )}

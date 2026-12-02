@@ -2,13 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Code2, ExternalLink, FolderOpen, X } from "lucide-react";
+import {
+  Code2,
+  ExternalLink,
+  FolderOpen,
+  LayoutGrid,
+  Orbit,
+  X,
+} from "lucide-react";
 import {
   portfolioData,
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/portfolioData";
 import { MatrixRain } from "@/components/canvas/MatrixRain";
+import { ProjectsSolarSystem } from "@/components/sections/ProjectsSolarSystem";
 import { HudCard } from "@/components/ui/HudCard";
 
 const CATEGORIES: ProjectCategory[] = [
@@ -20,6 +28,7 @@ const CATEGORIES: ProjectCategory[] = [
 ];
 
 export function ProjectsGrid() {
+  const [viewMode, setViewMode] = useState<"orbit" | "grid">("orbit");
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
     null
@@ -56,25 +65,57 @@ export function ProjectsGrid() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((category) => (
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="mr-1 flex items-center border border-[#00F815]/30 bg-[#070D0A] p-0.5 font-mono text-xs">
             <button
-              key={category}
               type="button"
-              onClick={() => setActiveCategory(category)}
-              className={`cursor-pointer border px-3 py-1.5 font-mono text-xs transition-colors ${
-                activeCategory === category
-                  ? "border-[#00F815] bg-[#00F815]/20 text-[#00F815] shadow-[0_0_12px_rgba(0,248,21,0.2)]"
-                  : "border-[#00F815]/25 bg-[#070D0A]/95 text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#F8F8F8]"
+              onClick={() => setViewMode("orbit")}
+              className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 transition-colors ${
+                viewMode === "orbit"
+                  ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
+                  : "text-[#9AA29E] hover:text-[#F8F8F8]"
               }`}
             >
-              {category}
+              <Orbit className="h-3.5 w-3.5" />
+              ORBITAL_VIEW
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => setViewMode("grid")}
+              className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 transition-colors ${
+                viewMode === "grid"
+                  ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
+                  : "text-[#9AA29E] hover:text-[#F8F8F8]"
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              FOLDER_GRID
+            </button>
+          </div>
+
+          {viewMode === "grid"
+            ? CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`cursor-pointer border px-3 py-1.5 font-mono text-xs transition-colors ${
+                    activeCategory === category
+                      ? "border-[#00F815] bg-[#00F815]/20 text-[#00F815] shadow-[0_0_12px_rgba(0,248,21,0.2)]"
+                      : "border-[#00F815]/25 bg-[#070D0A]/95 text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#F8F8F8]"
+                  }`}
+                >
+                  {category}
+                </button>
+              ))
+            : null}
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {viewMode === "orbit" ? (
+        <ProjectsSolarSystem onInspectProject={setSelectedProject} />
+      ) : (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filteredProjects.map((project) => (
           <HudCard
             key={project.id}
@@ -157,7 +198,8 @@ export function ProjectsGrid() {
             </div>
           </HudCard>
         ))}
-      </div>
+        </div>
+      )}
 
       {selectedProject && typeof document !== "undefined"
         ? createPortal(

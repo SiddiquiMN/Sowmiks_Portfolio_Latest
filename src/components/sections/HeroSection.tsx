@@ -14,9 +14,9 @@ export function HeroSection() {
     <section className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 lg:pt-14">
       <div className="grid items-stretch gap-8 lg:grid-cols-12">
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.35 }}
           className="flex min-w-0 lg:col-span-7"
         >
           <HudCard
@@ -78,9 +78,9 @@ export function HeroSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.97 }}
+          initial={{ opacity: 1, scale: 0.99 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.35 }}
           className="mx-auto flex w-full max-w-[390px] min-w-0 lg:col-span-5 lg:max-w-none"
         >
           <HudCard
@@ -134,9 +134,9 @@ export function HeroSection() {
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 1, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.2 }}
+        transition={{ duration: 0.35 }}
         className="mt-8"
       >
         <InteractiveCLI />
