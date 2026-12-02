@@ -4,7 +4,7 @@ import { portfolioData } from "@/data/portfolioData";
 export function Footer() {
   return (
     <footer className="relative z-10 border-t border-[#00F815]/15 bg-[#010302]/90 py-8">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 font-mono text-xs text-[#9AA29E] sm:flex-row sm:px-6">
+      <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 px-4 font-mono text-xs text-[#9AA29E] sm:flex-row sm:px-8">
         <p>
           <span className="text-[#00F815]">&gt;_</span>{" "}
           {portfolioData.profile.shortName} · {portfolioData.profile.location}

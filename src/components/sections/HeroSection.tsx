@@ -11,7 +11,7 @@ import { InteractiveCLI } from "@/components/sections/InteractiveCLI";
 
 export function HeroSection() {
   return (
-    <section className="relative z-10 mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-6 lg:pt-14">
+    <section className="relative z-10 mx-auto max-w-[1380px] px-4 pt-10 pb-16 sm:px-8 lg:pt-14">
       <div className="grid items-stretch gap-8 lg:grid-cols-12">
         <motion.div
           initial={{ opacity: 1, y: 8 }}

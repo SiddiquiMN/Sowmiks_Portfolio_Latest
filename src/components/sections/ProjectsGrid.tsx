@@ -53,9 +53,9 @@ export function ProjectsGrid() {
   return (
     <section
       id="projects"
-      className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6"
+      className="relative z-10 mx-auto max-w-[1380px] px-4 py-16 sm:px-8"
     >
-      <div className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
           <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
             04 // FEATURED_DEPLOYMENTS
@@ -65,52 +65,55 @@ export function ProjectsGrid() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="mr-1 flex items-center border border-[#00F815]/30 bg-[#070D0A] p-0.5 font-mono text-xs">
-            <button
-              type="button"
-              onClick={() => setViewMode("orbit")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 transition-colors ${
-                viewMode === "orbit"
-                  ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
-                  : "text-[#9AA29E] hover:text-[#F8F8F8]"
-              }`}
-            >
-              <Orbit className="h-3.5 w-3.5" />
-              ORBITAL_VIEW
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              className={`inline-flex cursor-pointer items-center gap-1.5 px-3 py-1.5 transition-colors ${
-                viewMode === "grid"
-                  ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
-                  : "text-[#9AA29E] hover:text-[#F8F8F8]"
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              FOLDER_GRID
-            </button>
-          </div>
-
-          {viewMode === "grid"
-            ? CATEGORIES.map((category) => (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  className={`cursor-pointer border px-3 py-1.5 font-mono text-xs transition-colors ${
-                    activeCategory === category
-                      ? "border-[#00F815] bg-[#00F815]/20 text-[#00F815] shadow-[0_0_12px_rgba(0,248,21,0.2)]"
-                      : "border-[#00F815]/25 bg-[#070D0A]/95 text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#F8F8F8]"
-                  }`}
-                >
-                  {category}
-                </button>
-              ))
-            : null}
+        <div className="inline-flex w-fit items-center border border-[#00F815]/35 bg-[#070D0A] p-1 font-mono text-xs">
+          <button
+            type="button"
+            onClick={() => setViewMode("orbit")}
+            className={`inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 transition-colors ${
+              viewMode === "orbit"
+                ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
+                : "text-[#9AA29E] hover:text-[#F8F8F8]"
+            }`}
+          >
+            <Orbit className="h-3.5 w-3.5" />
+            ORBITAL_VIEW
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode("grid")}
+            className={`inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 transition-colors ${
+              viewMode === "grid"
+                ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
+                : "text-[#9AA29E] hover:text-[#F8F8F8]"
+            }`}
+          >
+            <LayoutGrid className="h-3.5 w-3.5" />
+            FOLDER_GRID
+          </button>
         </div>
       </div>
+
+      {viewMode === "grid" ? (
+        <div className="mb-6 flex flex-wrap items-center gap-2 border-y border-[#00F815]/15 bg-[#010302]/85 py-3">
+          <span className="mr-1 font-mono text-[11px] text-[#03E6F2]">
+            FILTER:
+          </span>
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              className={`cursor-pointer border px-3 py-1.5 font-mono text-xs transition-colors ${
+                activeCategory === category
+                  ? "border-[#00F815] bg-[#00F815]/20 font-semibold text-[#00F815] shadow-[0_0_12px_rgba(0,248,21,0.2)]"
+                  : "border-[#00F815]/25 bg-[#070D0A]/95 text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#F8F8F8]"
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {viewMode === "orbit" ? (
         <ProjectsSolarSystem onInspectProject={setSelectedProject} />

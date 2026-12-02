@@ -5,7 +5,7 @@ export function SkillsMatrix() {
   return (
     <section
       id="skills"
-      className="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6"
+      className="relative z-10 mx-auto max-w-[1380px] px-4 py-16 sm:px-8"
     >
       <div className="mb-8 inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
         <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
