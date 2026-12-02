@@ -1,5 +1,3 @@
-# Developer Portfolio — Cybersecurity & Orbital HUD
-
 A modern, cybersecurity-inspired full-stack developer portfolio built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lenis**, **MySQL**, and **Nodemailer**.
 
 ## Screenshots
