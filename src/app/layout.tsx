@@ -22,9 +22,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jetbrainsMono.variable} ${spaceGrotesk.variable} h-full antialiased dark`}
+      className={`${jetbrainsMono.variable} ${spaceGrotesk.variable} antialiased dark`}
     >
-      <body className="min-h-full bg-[#010302] text-[#F8F8F8] selection:bg-[#00F815]/25 selection:text-[#00F815]">
+      <body className="min-h-screen bg-[#010302] text-[#F8F8F8] selection:bg-[#00F815]/25 selection:text-[#00F815]">
         {children}
       </body>
     </html>

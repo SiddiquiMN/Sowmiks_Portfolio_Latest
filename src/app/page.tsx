@@ -13,12 +13,12 @@ import { BackToTop } from "@/components/ui/BackToTop";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#010302] text-[#F8F8F8]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#010302] text-[#F8F8F8]">
       <SmoothScroll />
       <MatrixRain />
       <div className="scanline-overlay pointer-events-none fixed inset-0 z-10 opacity-35" />
       <Navbar />
-      <main className="relative z-20">
+      <main className="relative z-20 pt-[54px] sm:pt-[58px]">
         <HeroSection />
         <AboutSystem />
         <ExperienceTimeline />

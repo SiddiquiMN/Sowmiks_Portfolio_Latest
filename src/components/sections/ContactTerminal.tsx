@@ -3,8 +3,10 @@
 import { useState, type FormEvent } from "react";
 import {
   AlertTriangle,
+  Check,
   CheckCircle2,
   Code2,
+  Copy,
   ExternalLink,
   Lock,
   Mail,
@@ -21,19 +23,130 @@ interface SubmitFeedback {
   text: string;
 }
 
+interface MailDraft {
+  mailtoHref: string;
+  plainText: string;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+
+function validateFormInputs(fields: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}): string | null {
+  if (fields.name.length < 2 || fields.name.length > 120) {
+    return "Please enter your name (2–120 characters).";
+  }
+  if (!EMAIL_REGEX.test(fields.email) || fields.email.length > 190) {
+    return "Please enter a valid email address.";
+  }
+  if (fields.subject.length > 200) {
+    return "Subject must be 200 characters or fewer.";
+  }
+  if (fields.message.length < 5 || fields.message.length > 4000) {
+    return "Please enter a message (5–4000 characters).";
+  }
+  return null;
+}
+
+function buildMailDraft(fields: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}): MailDraft {
+  const resolvedSubject =
+    fields.subject || `Portfolio Inquiry from ${fields.name}`;
+  const bodyText = `Name: ${fields.name}\nEmail: ${fields.email}\n\n${fields.message}`;
+  const mailtoHref = `mailto:${portfolioData.socials.email}?subject=${encodeURIComponent(
+    resolvedSubject
+  )}&body=${encodeURIComponent(bodyText)}`;
+
+  return {
+    mailtoHref,
+    plainText: `To: ${portfolioData.socials.email}\nSubject: ${resolvedSubject}\n\n${bodyText}`,
+  };
+}
+
 export function ContactTerminal() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
+  const [draft, setDraft] = useState<MailDraft | null>(null);
+  const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState<SubmitFeedback>({
     type: "idle",
-    text: "CHANNEL READY",
+    text: IS_STATIC_EXPORT
+      ? "STATIC UPLINK READY (DIRECT EMAIL CLIENT)"
+      : "CHANNEL READY",
   });
+
+  const dispatchStaticMailto = (fields: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }) => {
+    const nextDraft = buildMailDraft(fields);
+    setDraft(nextDraft);
+    setCopied(false);
+    setFeedback({
+      type: "success",
+      text: "EMAIL DRAFT READY · LAUNCHING YOUR MAIL CLIENT (OR COPY MESSAGE BELOW).",
+    });
+    window.location.href = nextDraft.mailtoHref;
+    setName("");
+    setEmail("");
+    setSubject("");
+    setMessage("");
+  };
+
+  const handleCopyDraft = async () => {
+    if (!draft) return;
+    try {
+      await navigator.clipboard.writeText(draft.plainText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    if (website.trim().length > 0) {
+      setFeedback({
+        type: "success",
+        text: "MESSAGE DELIVERED · THANK YOU FOR REACHING OUT.",
+      });
+      return;
+    }
+
+    const trimmed = {
+      name: name.trim(),
+      email: email.trim(),
+      subject: subject.trim(),
+      message: message.trim(),
+    };
+
+    const validationError = validateFormInputs(trimmed);
+    if (validationError) {
+      setFeedback({ type: "error", text: validationError });
+      return;
+    }
+
+    if (IS_STATIC_EXPORT) {
+      dispatchStaticMailto(trimmed);
+      return;
+    }
+
+    setDraft(null);
     setFeedback({
       type: "sending",
       text: "SENDING MESSAGE...",
@@ -44,13 +157,15 @@ export function ContactTerminal() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
-          email,
-          subject,
-          message,
+          ...trimmed,
           website,
         }),
       });
+
+      if (response.status === 404 || response.status === 405) {
+        dispatchStaticMailto(trimmed);
+        return;
+      }
 
       const data = (await response.json()) as {
         ok?: boolean;
@@ -76,10 +191,7 @@ export function ContactTerminal() {
       setSubject("");
       setMessage("");
     } catch {
-      setFeedback({
-        type: "error",
-        text: "Network error reaching server. Please email siddiqui.work26@gmail.com directly.",
-      });
+      dispatchStaticMailto(trimmed);
     }
   };
 
@@ -258,6 +370,35 @@ export function ContactTerminal() {
                   : "Transmit Packet"}
               </CyberButton>
             </div>
+
+            {draft ? (
+              <div className="flex flex-wrap items-center gap-2.5 border-t border-[#00F815]/15 pt-3 text-[11px]">
+                <a
+                  href={draft.mailtoHref}
+                  className="inline-flex items-center gap-1.5 border border-[#00F815]/50 bg-[#00F815]/10 px-3 py-1.5 font-semibold text-[#00F815] transition-colors hover:bg-[#00F815]/20"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  OPEN EMAIL APP
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyDraft}
+                  className="inline-flex cursor-pointer items-center gap-1.5 border border-[#03E6F2]/50 bg-[#03E6F2]/10 px-3 py-1.5 font-semibold text-[#03E6F2] transition-colors hover:bg-[#03E6F2]/20"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      COPIED TO CLIPBOARD
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      COPY MESSAGE
+                    </>
+                  )}
+                </button>
+              </div>
+            ) : null}
           </form>
         </HudCard>
       </div>

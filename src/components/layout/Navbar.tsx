@@ -33,7 +33,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#00F815]/15 bg-[#010302]/90 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-[#00F815]/15 bg-[#010302]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1380px] items-center justify-between gap-2 px-4 py-3 sm:px-8">
         <a
           href="#"

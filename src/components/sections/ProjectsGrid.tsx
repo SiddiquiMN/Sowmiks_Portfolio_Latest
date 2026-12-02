@@ -215,6 +215,7 @@ export function ProjectsGrid() {
             >
               <MatrixRain className="z-0 opacity-75" />
               <div
+                data-lenis-prevent
                 onClick={(e) => e.stopPropagation()}
                 className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto"
               >

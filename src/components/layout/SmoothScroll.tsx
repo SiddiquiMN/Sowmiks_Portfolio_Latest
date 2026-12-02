@@ -11,10 +11,10 @@ export function SmoothScroll() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1,
       touchMultiplier: 1.5,
     });
 
@@ -24,6 +24,13 @@ export function SmoothScroll() {
       rafId = window.requestAnimationFrame(raf);
     };
     rafId = window.requestAnimationFrame(raf);
+
+    const handleResize = () => {
+      lenis.resize();
+    };
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(document.body);
+    window.addEventListener("load", handleResize);
 
     const handleAnchorClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest(
@@ -41,7 +48,7 @@ export function SmoothScroll() {
       const section = document.querySelector(href);
       if (section instanceof HTMLElement) {
         event.preventDefault();
-        lenis.scrollTo(section, { offset: -68 });
+        lenis.scrollTo(section, { offset: -72 });
       }
     };
 
@@ -49,6 +56,8 @@ export function SmoothScroll() {
 
     return () => {
       document.removeEventListener("click", handleAnchorClick);
+      window.removeEventListener("load", handleResize);
+      resizeObserver.disconnect();
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
     };
