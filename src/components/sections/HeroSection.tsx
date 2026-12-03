@@ -51,11 +51,14 @@ export function HeroSection() {
               <div className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-800/90 pt-4 pb-2 sm:grid-cols-2">
                 <div>
                   <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-                    Primary Stack
+                    Phone
                   </p>
-                  <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
-                    PHP, Laravel · Next.js · ASP.NET Core
-                  </p>
+                  <a
+                    href={`tel:${portfolioData.socials.phone}`}
+                    className="mt-1 inline-block font-sans text-sm font-semibold text-slate-100 transition-colors hover:text-cyan-300 sm:text-[15px]"
+                  >
+                    {portfolioData.socials.phone}
+                  </a>
                 </div>
 
                 <div>
@@ -72,10 +75,10 @@ export function HeroSection() {
 
                 <div>
                   <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-                    Databases &amp; QA
+                    Previous Role
                   </p>
                   <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
-                    MySQL, Oracle, MongoDB · SQA &amp; Security
+                    IT Officer, Ministry of Defence
                   </p>
                 </div>
 
