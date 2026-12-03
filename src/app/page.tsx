@@ -27,9 +27,9 @@ export default function Home() {
         <ProjectsGrid />
         <AchievementsSection />
         <AboutSystem />
+        <PublicationsSection />
         <TrainingSection />
         <LanguagesSection />
-        <PublicationsSection />
         <ContactTerminal />
       </main>
       <Footer />

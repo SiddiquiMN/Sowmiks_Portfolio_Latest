@@ -11,9 +11,9 @@ const NAV_LINKS = [
   { href: "#projects", id: "projects", label: "PROJECTS" },
   { href: "#achievements", id: "achievements", label: "ACHIEVEMENTS" },
   { href: "#about", id: "about", label: "EDUCATION" },
+  { href: "#publications", id: "publications", label: "RESEARCH" },
   { href: "#training", id: "training", label: "TRAINING" },
   { href: "#languages", id: "languages", label: "LANGUAGES" },
-  { href: "#publications", id: "publications", label: "RESEARCH" },
   { href: "#contact", id: "contact", label: "CONTACT" },
 ];
 
