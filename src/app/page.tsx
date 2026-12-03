@@ -25,10 +25,10 @@ export default function Home() {
         <SkillsMatrix />
         <ExperienceTimeline />
         <ProjectsGrid />
-        <AchievementsSection />
         <AboutSystem />
         <PublicationsSection />
         <TrainingSection />
+        <AchievementsSection />
         <LanguagesSection />
         <ContactTerminal />
       </main>
