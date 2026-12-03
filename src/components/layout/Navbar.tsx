@@ -8,12 +8,12 @@ import { portfolioData } from "@/data/portfolioData";
 const NAV_LINKS = [
   { href: "#skills", id: "skills", label: "SKILLS" },
   { href: "#experience", id: "experience", label: "EXPERIENCE" },
-  { href: "#about", id: "about", label: "EDUCATION" },
-  { href: "#publications", id: "publications", label: "RESEARCH" },
   { href: "#projects", id: "projects", label: "PROJECTS" },
-  { href: "#training", id: "training", label: "TRAINING" },
   { href: "#achievements", id: "achievements", label: "ACHIEVEMENTS" },
+  { href: "#about", id: "about", label: "EDUCATION" },
+  { href: "#training", id: "training", label: "TRAINING" },
   { href: "#languages", id: "languages", label: "LANGUAGES" },
+  { href: "#publications", id: "publications", label: "RESEARCH" },
   { href: "#contact", id: "contact", label: "CONTACT" },
 ];
 

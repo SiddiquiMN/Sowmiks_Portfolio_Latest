@@ -24,12 +24,12 @@ export default function Home() {
         <HeroSection />
         <SkillsMatrix />
         <ExperienceTimeline />
-        <AboutSystem />
-        <PublicationsSection />
         <ProjectsGrid />
-        <TrainingSection />
         <AchievementsSection />
+        <AboutSystem />
+        <TrainingSection />
         <LanguagesSection />
+        <PublicationsSection />
         <ContactTerminal />
       </main>
       <Footer />
