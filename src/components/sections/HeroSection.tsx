@@ -48,13 +48,13 @@ export function HeroSection() {
                 {portfolioData.profile.bio}
               </p>
 
-              <div className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-800/90 pt-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-800/90 pt-4 pb-2 sm:grid-cols-2">
                 <div>
                   <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-                    Current Role
+                    Primary Stack
                   </p>
                   <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
-                    Backend Developer, EndowTech
+                    PHP, Laravel · Next.js · ASP.NET Core
                   </p>
                 </div>
 
@@ -72,10 +72,10 @@ export function HeroSection() {
 
                 <div>
                   <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-                    Degree
+                    Databases &amp; QA
                   </p>
                   <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
-                    B.Sc. in Computer Science &amp; Engg.
+                    MySQL, Oracle, MongoDB · SQA &amp; Security
                   </p>
                 </div>
 
@@ -108,33 +108,35 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="mt-auto space-y-4 border-t border-slate-800 pt-5">
-              <div className="flex flex-wrap gap-3">
-                <a href="#projects">
-                  <CyberButton type="button">
-                    View Projects
-                    <ArrowDownRight className="h-4 w-4" />
-                  </CyberButton>
-                </a>
-                <a href="#contact">
-                  <CyberButton type="button" variant="secondary">
-                    <Mail className="h-4 w-4" />
-                    Contact
-                  </CyberButton>
-                </a>
-                <a
-                  href={portfolioData.profile.resumePath}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <CyberButton type="button" variant="secondary">
-                    <Download className="h-4 w-4" />
-                    Resume / CV
-                  </CyberButton>
-                </a>
-              </div>
+            <div className="mt-auto pt-4 sm:pt-5">
+              <div className="space-y-4 border-t border-slate-800 pt-5">
+                <div className="flex flex-wrap gap-3">
+                  <a href="#projects">
+                    <CyberButton type="button">
+                      View Projects
+                      <ArrowDownRight className="h-4 w-4" />
+                    </CyberButton>
+                  </a>
+                  <a href="#contact">
+                    <CyberButton type="button" variant="secondary">
+                      <Mail className="h-4 w-4" />
+                      Contact
+                    </CyberButton>
+                  </a>
+                  <a
+                    href={portfolioData.profile.resumePath}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <CyberButton type="button" variant="secondary">
+                      <Download className="h-4 w-4" />
+                      Resume / CV
+                    </CyberButton>
+                  </a>
+                </div>
 
-              <SocialLinks variant="icon-circle" />
+                <SocialLinks variant="icon-circle" />
+              </div>
             </div>
           </HudCard>
         </motion.div>

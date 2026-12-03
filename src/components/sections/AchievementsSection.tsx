@@ -19,16 +19,19 @@ export function AchievementsSection() {
   const items = portfolioData.achievements;
   const total = items.length;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [spreadX, setSpreadX] = useState(230);
+  const [spread, setSpread] = useState({ near: 275, far: 455 });
 
   useEffect(() => {
     const updateSpread = () => {
-      if (window.innerWidth < 640) {
-        setSpreadX(115);
-      } else if (window.innerWidth < 1024) {
-        setSpreadX(185);
+      const w = window.innerWidth;
+      if (w < 640) {
+        setSpread({ near: 115, far: 185 });
+      } else if (w < 1024) {
+        setSpread({ near: 190, far: 310 });
+      } else if (w < 1280) {
+        setSpread({ near: 235, far: 385 });
       } else {
-        setSpreadX(245);
+        setSpread({ near: 280, far: 460 });
       }
     };
     updateSpread();
@@ -100,22 +103,22 @@ export function AchievementsSection() {
           onKeyDown={handleKeyDown}
           aria-roledescription="carousel"
           aria-label="Achievements coverflow carousel"
-          className="relative overflow-hidden py-4 focus:outline-none"
+          className="relative w-full overflow-hidden py-4 focus:outline-none"
         >
           {/* Subtle floor glow underneath active center card */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-56 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/8 blur-3xl"
+            className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/8 blur-3xl"
           />
 
-          {/* 3D Perspective Stage */}
+          {/* Full-width 3D Perspective Stage */}
           <motion.div
             drag="x"
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.14}
             onDragEnd={handleDragEnd}
-            className="relative mx-auto flex h-[340px] w-full cursor-grab items-center justify-center active:cursor-grabbing sm:h-[330px]"
-            style={{ perspective: 1200, transformStyle: "preserve-3d" }}
+            className="relative mx-auto flex h-[340px] w-full cursor-grab items-center justify-center active:cursor-grabbing sm:h-[360px]"
+            style={{ perspective: 1400, transformStyle: "preserve-3d" }}
           >
             {items.map((item, idx) => {
               const offset = getCircularOffset(idx, activeIndex, total);
@@ -129,16 +132,16 @@ export function AchievementsSection() {
                   ? Award
                   : Medal;
 
-              const rotateY = offset === 0 ? 0 : offset > 0 ? -36 : 36;
+              const rotateY = offset === 0 ? 0 : offset > 0 ? -34 : 34;
               const translateX =
-                offset === 0
+                absOffset === 0
                   ? 0
-                  : offset * spreadX - Math.sign(offset) * (absOffset === 2 ? 42 : 0);
-              const translateZ = -absOffset * 130;
+                  : Math.sign(offset) * (absOffset === 1 ? spread.near : spread.far);
+              const translateZ = absOffset === 0 ? 0 : absOffset === 1 ? -115 : -230;
               const scale =
                 absOffset === 0 ? 1 : absOffset === 1 ? 0.86 : 0.72;
               const opacity =
-                absOffset > 2 ? 0 : absOffset === 2 ? 0.5 : absOffset === 1 ? 0.88 : 1;
+                absOffset > 2 ? 0 : absOffset === 2 ? 0.56 : absOffset === 1 ? 0.9 : 1;
 
               return (
                 <motion.div
@@ -164,7 +167,7 @@ export function AchievementsSection() {
                     zIndex: 30 - absOffset * 10,
                     transformStyle: "preserve-3d",
                   }}
-                  className={`absolute w-[290px] sm:w-[390px] md:w-[440px] ${
+                  className={`absolute w-[calc(100%-3rem)] max-w-[330px] sm:w-[420px] sm:max-w-none md:w-[470px] lg:w-[520px] ${
                     isCenter ? "cursor-default" : "cursor-pointer"
                   }`}
                 >
@@ -173,8 +176,8 @@ export function AchievementsSection() {
                     wrapperClassName="w-full select-none"
                     className={
                       isCenter
-                        ? "border-emerald-400/55 shadow-[0_20px_48px_rgba(0,0,0,0.65),0_0_24px_rgba(16,185,129,0.12)]"
-                        : "opacity-95 hover:opacity-100"
+                        ? "border-emerald-400/55 shadow-[0_22px_52px_rgba(0,0,0,0.68),0_0_26px_rgba(16,185,129,0.12)] sm:p-7"
+                        : "opacity-95 hover:opacity-100 sm:p-6"
                     }
                   >
                     <div className="flex items-center justify-between gap-3">
@@ -189,13 +192,13 @@ export function AchievementsSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-sans text-lg font-semibold text-slate-100 sm:text-xl">
+                    <h3 className="mt-3.5 font-sans text-lg font-semibold text-slate-100 sm:text-xl">
                       {item.title}
                     </h3>
-                    <p className="mt-1 font-mono text-xs text-cyan-300">
+                    <p className="mt-1.5 font-mono text-xs text-cyan-300 sm:text-[13px]">
                       {item.venue}
                     </p>
-                    <p className="mt-3 text-[15px] leading-relaxed text-slate-200">
+                    <p className="mt-3 text-[15px] leading-relaxed text-slate-200 sm:text-base">
                       {item.summary}
                     </p>
                   </HudCard>
