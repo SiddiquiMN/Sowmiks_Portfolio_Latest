@@ -51,7 +51,7 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 border-t border-slate-800 pt-5">
+            <div className="mt-auto flex flex-wrap gap-3 border-t border-slate-800 pt-5">
               <a href="#projects">
                 <CyberButton type="button">
                   View Projects
@@ -116,7 +116,7 @@ export function HeroSection() {
               />
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-800 pt-3.5">
+            <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-800 pt-4">
               <div className="min-w-0">
                 <p className="truncate font-sans text-base font-semibold text-slate-100">
                   {portfolioData.profile.name}

@@ -85,7 +85,7 @@ export function HudCard({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300"
         />
-        <div className="relative z-10 flex h-full flex-col justify-between">
+        <div className="relative z-10 flex h-full flex-col">
           {children}
         </div>
       </div>

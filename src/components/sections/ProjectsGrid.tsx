@@ -202,7 +202,7 @@ export function ProjectsGrid() {
                       </ul>
                     </div>
 
-                    <div className="mt-5">
+                    <div className="mt-auto pt-5">
                       <div className="flex flex-wrap gap-1.5">
                         {project.tech.map((tech) => (
                           <span

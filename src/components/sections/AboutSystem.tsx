@@ -78,22 +78,28 @@ export function AboutSystem() {
           <HudCard label="Core Focus" wrapperClassName="w-full">
             <Cpu className="mb-3 h-6 w-6 text-emerald-400" />
             <h3 className="font-sans text-lg font-semibold text-slate-100">
-              Production Backend &amp; Quality
+              Reliable Systems, Real-World Impact
             </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-slate-200">
-              Designing clean PHP and Laravel ERP modules alongside Next.js and
-              ASP.NET Core applications, backed by solid database modeling,
-              role-based access control, and thorough SQA &amp; security checks.
+            <p className="mt-2.5 text-[15px] leading-relaxed text-slate-200">
+              I focus on building software that teams can depend on in daily
+              operations — clean database design, strict access control, and
+              predictable workflows from backend APIs to user-facing modules.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+            <p className="mt-3 text-[15px] leading-relaxed text-slate-300">
+              Whether engineering PHP &amp; Laravel ERP systems at EndowTech,
+              shipping Next.js and ASP.NET Core apps, or running SQA and
+              security checks, my goal is dependable engineering backed by
+              research discipline.
+            </p>
+            <div className="mt-auto flex flex-wrap gap-2 pt-5 text-xs font-medium">
               <span className="rounded-sm border border-slate-700 bg-[#060B0F] px-3 py-1.5 text-slate-200">
-                ERP Systems
+                Enterprise ERP
               </span>
               <span className="rounded-sm border border-cyan-500/35 bg-[#060B0F] px-3 py-1.5 text-cyan-300">
-                API &amp; Security QA
+                SQA &amp; Security
               </span>
               <span className="rounded-sm border border-emerald-500/35 bg-[#060B0F] px-3 py-1.5 text-emerald-300">
-                IEEE &amp; Springer Author
+                Applied Research
               </span>
             </div>
           </HudCard>

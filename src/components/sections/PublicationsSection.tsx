@@ -43,7 +43,7 @@ export function PublicationsSection() {
                   href={`https://doi.org/${pub.doi}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 break-all font-mono text-xs text-emerald-300 transition-colors hover:text-cyan-300 sm:text-[13px]"
+                  className="mt-auto inline-flex items-center gap-1.5 break-all pt-4 font-mono text-xs text-emerald-300 transition-colors hover:text-cyan-300 sm:text-[13px]"
                 >
                   DOI: {pub.doi}
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" />
