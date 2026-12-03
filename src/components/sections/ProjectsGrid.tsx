@@ -61,7 +61,7 @@ export function ProjectsGrid() {
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="inline-block rounded-md border border-slate-700/75 bg-[#080D11]/95 px-4 py-3">
             <p className="font-mono text-xs tracking-widest text-cyan-300 uppercase">
-              04 · Projects
+              05 · Projects
             </p>
             <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
               Software &amp; SQA Projects

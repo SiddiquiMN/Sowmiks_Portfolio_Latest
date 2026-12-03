@@ -15,38 +15,9 @@ export function Footer() {
           Copyright &copy; 2026. All rights reserved.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-5 font-medium text-slate-300 md:justify-self-end">
-          <a
-            href={portfolioData.socials.github}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-emerald-300"
-          >
-            GitHub
-          </a>
-          <a
-            href={portfolioData.socials.linkedin}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-emerald-300"
-          >
-            LinkedIn
-          </a>
-          <a
-            href={`mailto:${portfolioData.socials.email}`}
-            className="transition-colors hover:text-emerald-300"
-          >
-            Email
-          </a>
-          <a
-            href={portfolioData.profile.resumePath}
-            target="_blank"
-            rel="noreferrer"
-            className="transition-colors hover:text-cyan-300"
-          >
-            Resume
-          </a>
-        </div>
+        <p className="hidden text-xs font-mono text-slate-500 md:block md:justify-self-end">
+          {portfolioData.profile.location}
+        </p>
       </div>
     </footer>
   );

@@ -11,7 +11,7 @@ export function SkillsMatrix() {
       <ScrollReveal>
         <div className="mb-8 inline-block rounded-md border border-slate-700/75 bg-[#080D11]/95 px-4 py-3">
           <p className="font-mono text-xs tracking-widest text-cyan-300 uppercase">
-            03 · Tech Stack
+            01 · Tech Stack
           </p>
           <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
             Skills &amp; Engineering Tools

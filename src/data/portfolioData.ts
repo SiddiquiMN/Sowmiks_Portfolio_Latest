@@ -58,6 +58,31 @@ export interface LeadershipItem {
   summary: string;
 }
 
+export interface TrainingItem {
+  id: string;
+  title: string;
+  organization: string;
+  duration: string;
+  type: "Foreign" | "Domestic" | "Club Training";
+  summary: string;
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  category: string;
+  venue: string;
+  summary: string;
+}
+
+export interface LanguageItem {
+  id: string;
+  name: string;
+  proficiency: string;
+  details: string;
+  level: number;
+}
+
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export const portfolioData = {
@@ -104,6 +129,8 @@ export const portfolioData = {
     phone: "+8801700808277",
     github: "https://github.com/SiddiquiMN",
     linkedin: "https://www.linkedin.com/in/m-n-alam-siddiqui-832b761ba",
+    facebook: "https://www.facebook.com/alamsiddiqui2000",
+    whatsapp: "https://wa.me/8801700808277",
   },
   experience: [
     {
@@ -409,4 +436,98 @@ export const portfolioData = {
         "Represented and coordinated departmental athletics and team operations.",
     },
   ] satisfies LeadershipItem[],
+  training: [
+    {
+      id: "csl-drone-foreign",
+      title: "Drone Operation & Maintenance (Foreign)",
+      organization: "CSL · Ministry of Defence (IT Officer)",
+      duration: "1 Week",
+      type: "Foreign",
+      summary:
+        "Completed an intensive 1-week international training program under CSL focused on UAV operation, system maintenance, diagnostics, and field readiness during tenure as IT Officer.",
+    },
+    {
+      id: "csl-drone-domestic",
+      title: "Drone Operation & Maintenance (Domestic)",
+      organization: "CSL · Ministry of Defence (IT Officer)",
+      duration: "1 Week",
+      type: "Domestic",
+      summary:
+        "Completed a 1-week domestic technical training under CSL covering drone operational procedures, routine hardware maintenance, and technical support workflows.",
+    },
+    {
+      id: "mongol-barota-training",
+      title: "Communications, Software, Web & Embedded Systems",
+      organization: "MIST Mongol Barota Club",
+      duration: "Foundational Program",
+      type: "Club Training",
+      summary:
+        "Completed foundational multi-track club training covering wireless communications, software development, website development, and embedded systems engineering.",
+    },
+  ] satisfies TrainingItem[],
+  achievements: [
+    {
+      id: "urc-2020",
+      title: "1st Position Globally — URC 2020 (Virtual)",
+      category: "International Achievement",
+      venue: "Hosted by The Mars Society · Utah, USA",
+      summary:
+        "Achieved 1st position globally in the University Rover Challenge (URC) 2020 virtual competition with MIST Mongol Barota.",
+    },
+    {
+      id: "arc-2023",
+      title: "5th Position Globally — ARC 2023",
+      category: "International Achievement",
+      venue: "METU · Ankara, Türkiye",
+      summary:
+        "Participated in the Anatolian Rover Challenge (ARC) 2023 held at Middle East Technical University and secured 5th position globally.",
+    },
+    {
+      id: "esonance-2023",
+      title: "1st Prize — Esonance 2023",
+      category: "Undergraduate Project",
+      venue: "Islamic University of Technology (IUT), Bangladesh",
+      summary:
+        "Awarded 1st prize in the Project Showcasing & Poster Presentation segment for the IoT and ML capstone project Anchor Eye.",
+    },
+    {
+      id: "robo-carnival-2024",
+      title: "1st Runner-Up — Robo Carnival 2024",
+      category: "Undergraduate Project",
+      venue: "BUET, Bangladesh",
+      summary:
+        "Secured 1st Runner-Up in the Project Showcasing segment at BUET Robo Carnival 2024 with Anchor Eye.",
+    },
+    {
+      id: "mentors-english",
+      title: "Certified English Course (80% Marks)",
+      category: "Certified Course",
+      venue: "Mentors', Bangladesh",
+      summary:
+        "Completed Professional Development in After-SSC English Course from Mentors' achieving 80% marks.",
+    },
+  ] satisfies AchievementItem[],
+  languages: [
+    {
+      id: "bangla",
+      name: "Bangla",
+      proficiency: "Native / Fluent",
+      details: "Speaking · Reading · Writing",
+      level: 100,
+    },
+    {
+      id: "english",
+      name: "English",
+      proficiency: "Fluent",
+      details: "Speaking · Reading · Writing",
+      level: 92,
+    },
+    {
+      id: "hindi",
+      name: "Hindi",
+      proficiency: "Conversational",
+      details: "Speaking & Comprehension",
+      level: 65,
+    },
+  ] satisfies LanguageItem[],
 };

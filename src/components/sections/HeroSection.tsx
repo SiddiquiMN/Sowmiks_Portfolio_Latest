@@ -7,6 +7,7 @@ import { portfolioData } from "@/data/portfolioData";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { GlitchText } from "@/components/ui/GlitchText";
 import { HudCard } from "@/components/ui/HudCard";
+import { SocialLinks } from "@/components/ui/SocialLinks";
 import { InteractiveCLI } from "@/components/sections/InteractiveCLI";
 
 export function HeroSection() {
@@ -110,29 +111,33 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="mt-auto flex flex-wrap gap-3 border-t border-slate-800 pt-5">
-              <a href="#projects">
-                <CyberButton type="button">
-                  View Projects
-                  <ArrowDownRight className="h-4 w-4" />
-                </CyberButton>
-              </a>
-              <a href="#contact">
-                <CyberButton type="button" variant="secondary">
-                  <Mail className="h-4 w-4" />
-                  Contact
-                </CyberButton>
-              </a>
-              <a
-                href={portfolioData.profile.resumePath}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <CyberButton type="button" variant="secondary">
-                  <Download className="h-4 w-4" />
-                  Resume / CV
-                </CyberButton>
-              </a>
+            <div className="mt-auto space-y-4 border-t border-slate-800 pt-5">
+              <div className="flex flex-wrap gap-3">
+                <a href="#projects">
+                  <CyberButton type="button">
+                    View Projects
+                    <ArrowDownRight className="h-4 w-4" />
+                  </CyberButton>
+                </a>
+                <a href="#contact">
+                  <CyberButton type="button" variant="secondary">
+                    <Mail className="h-4 w-4" />
+                    Contact
+                  </CyberButton>
+                </a>
+                <a
+                  href={portfolioData.profile.resumePath}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <CyberButton type="button" variant="secondary">
+                    <Download className="h-4 w-4" />
+                    Resume / CV
+                  </CyberButton>
+                </a>
+              </div>
+
+              <SocialLinks variant="icon-circle" />
             </div>
           </HudCard>
         </motion.div>

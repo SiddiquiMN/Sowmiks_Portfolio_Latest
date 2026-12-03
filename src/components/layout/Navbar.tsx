@@ -6,11 +6,14 @@ import { Menu, Terminal, X } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 
 const NAV_LINKS = [
-  { href: "#about", id: "about", label: "PROFILE" },
-  { href: "#experience", id: "experience", label: "EXPERIENCE" },
   { href: "#skills", id: "skills", label: "SKILLS" },
-  { href: "#projects", id: "projects", label: "PROJECTS" },
+  { href: "#experience", id: "experience", label: "EXPERIENCE" },
+  { href: "#about", id: "about", label: "EDUCATION" },
   { href: "#publications", id: "publications", label: "RESEARCH" },
+  { href: "#projects", id: "projects", label: "PROJECTS" },
+  { href: "#training", id: "training", label: "TRAINING" },
+  { href: "#achievements", id: "achievements", label: "ACHIEVEMENTS" },
+  { href: "#languages", id: "languages", label: "LANGUAGES" },
   { href: "#contact", id: "contact", label: "CONTACT" },
 ];
 
@@ -90,7 +93,7 @@ export function Navbar() {
           <span>{portfolioData.profile.handle}</span>
         </a>
 
-        <nav className="hidden items-center gap-6 font-mono text-xs font-medium tracking-wider text-slate-300 md:flex">
+        <nav className="hidden items-center gap-3.5 font-mono text-[11px] font-medium tracking-wider text-slate-300 lg:flex xl:gap-5 xl:text-xs">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -129,7 +132,7 @@ export function Navbar() {
               mobileOpen ? "Close navigation menu" : "Open navigation menu"
             }
             aria-expanded={mobileOpen}
-            className="inline-flex cursor-pointer items-center justify-center border border-slate-700 bg-[#0D1318] p-1.5 text-cyan-300 transition-colors hover:border-emerald-400 hover:text-emerald-300 md:hidden"
+            className="inline-flex cursor-pointer items-center justify-center border border-slate-700 bg-[#0D1318] p-1.5 text-cyan-300 transition-colors hover:border-emerald-400 hover:text-emerald-300 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -155,7 +158,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-slate-800 bg-[#05080B]/95 px-4 py-3 font-mono text-xs font-medium tracking-wider md:hidden"
+            className="overflow-hidden border-t border-slate-800 bg-[#05080B]/95 px-4 py-3 font-mono text-xs font-medium tracking-wider lg:hidden"
           >
             <div className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => {

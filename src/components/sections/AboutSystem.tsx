@@ -12,7 +12,7 @@ export function AboutSystem() {
       <ScrollReveal>
         <div className="mb-8 inline-block rounded-md border border-slate-700/75 bg-[#080D11]/95 px-4 py-3">
           <p className="font-mono text-xs tracking-widest text-cyan-300 uppercase">
-            01 · Background
+            03 · Background
           </p>
           <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
             Education &amp; Leadership
@@ -48,7 +48,7 @@ export function AboutSystem() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1} className="flex min-w-0">
-          <HudCard label="Leadership & Awards" wrapperClassName="w-full">
+          <HudCard label="Clubs & Leadership" wrapperClassName="w-full">
             <Award className="mb-3 h-6 w-6 text-cyan-400" />
             <div className="space-y-4">
               {portfolioData.leadership.map((item) => (
