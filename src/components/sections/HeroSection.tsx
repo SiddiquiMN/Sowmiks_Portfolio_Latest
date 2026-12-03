@@ -39,9 +39,6 @@ export function HeroSection() {
                     className="neon-text-glow text-emerald-400"
                   />
                 </h1>
-                <p className="font-sans text-xl font-semibold text-slate-100 sm:text-2xl">
-                  {portfolioData.profile.role}
-                </p>
                 <p className="font-mono text-xs tracking-wide text-cyan-300 sm:text-sm">
                   {portfolioData.profile.tagline}
                 </p>
