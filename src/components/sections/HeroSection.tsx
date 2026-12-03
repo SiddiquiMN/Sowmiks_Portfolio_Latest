@@ -49,6 +49,65 @@ export function HeroSection() {
               <p className="font-sans text-[15px] leading-relaxed text-slate-200 sm:text-base">
                 {portfolioData.profile.bio}
               </p>
+
+              <div className="grid grid-cols-1 gap-x-6 gap-y-4 border-t border-slate-800/90 pt-4 sm:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                    Current Role
+                  </p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
+                    Backend Developer, EndowTech
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                    Email
+                  </p>
+                  <a
+                    href={`mailto:${portfolioData.socials.email}`}
+                    className="mt-1 inline-block break-all font-sans text-sm font-semibold text-slate-100 transition-colors hover:text-cyan-300 sm:text-[15px]"
+                  >
+                    {portfolioData.socials.email}
+                  </a>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                    Degree
+                  </p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
+                    B.Sc. in Computer Science &amp; Engg.
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                    Research
+                  </p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
+                    3 Publications (Springer &amp; IEEE)
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                    Location
+                  </p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
+                    {portfolioData.profile.location}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
+                    Status
+                  </p>
+                  <p className="mt-1 font-sans text-sm font-semibold text-emerald-300 sm:text-[15px]">
+                    Open to Collaboration
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="mt-auto flex flex-wrap gap-3 border-t border-slate-800 pt-5">
