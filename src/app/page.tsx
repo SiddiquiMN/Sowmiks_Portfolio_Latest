@@ -17,7 +17,7 @@ export default function Home() {
       <SmoothScroll />
       <MatrixRain />
       <Navbar />
-      <main className="relative z-20 pt-14">
+      <main className="relative z-20 pt-[54px] sm:pt-[58px]">
         <HeroSection />
         <AboutSystem />
         <ExperienceTimeline />

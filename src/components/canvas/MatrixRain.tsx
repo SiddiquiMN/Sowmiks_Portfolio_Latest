@@ -25,6 +25,8 @@ export function MatrixRain({ className }: MatrixRainProps) {
     let frameId = 0;
     let lastTick = 0;
     const stepMs = 42;
+    const pointer = { x: -9999, y: -9999, active: false };
+    const interactRadius = 135;
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -34,6 +36,16 @@ export function MatrixRain({ className }: MatrixRainProps) {
       drops = Array.from({ length: columns }, () =>
         Math.floor(Math.random() * maxRows)
       );
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+    };
+
+    const handlePointerLeave = () => {
+      pointer.active = false;
     };
 
     const draw = (now: number) => {
@@ -51,18 +63,35 @@ export function MatrixRain({ className }: MatrixRainProps) {
         const x = i * fontSize;
         const y = drops[i] * fontSize;
 
-        const roll = Math.random();
-        if (roll > 0.88) {
-          ctx.fillStyle = "rgba(226, 232, 240, 0.82)";
-          ctx.shadowColor = "rgba(34, 211, 238, 0.55)";
-          ctx.shadowBlur = 7;
-        } else if (roll > 0.65) {
-          ctx.fillStyle = "rgba(34, 211, 238, 0.58)";
-          ctx.shadowColor = "rgba(34, 211, 238, 0.35)";
-          ctx.shadowBlur = 4;
+        let proximity = 0;
+        if (pointer.active) {
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < interactRadius) {
+            proximity = 1 - dist / interactRadius;
+          }
+        }
+
+        if (proximity > 0.15) {
+          const alpha = 0.55 + proximity * 0.45;
+          ctx.fillStyle = `rgba(165, 243, 252, ${alpha.toFixed(2)})`;
+          ctx.shadowColor = "rgba(34, 211, 238, 0.8)";
+          ctx.shadowBlur = 6 + proximity * 8;
         } else {
-          ctx.fillStyle = "rgba(16, 185, 129, 0.52)";
-          ctx.shadowBlur = 0;
+          const roll = Math.random();
+          if (roll > 0.88) {
+            ctx.fillStyle = "rgba(226, 232, 240, 0.82)";
+            ctx.shadowColor = "rgba(34, 211, 238, 0.55)";
+            ctx.shadowBlur = 7;
+          } else if (roll > 0.65) {
+            ctx.fillStyle = "rgba(34, 211, 238, 0.58)";
+            ctx.shadowColor = "rgba(34, 211, 238, 0.35)";
+            ctx.shadowBlur = 4;
+          } else {
+            ctx.fillStyle = "rgba(16, 185, 129, 0.52)";
+            ctx.shadowBlur = 0;
+          }
         }
 
         ctx.fillText(bit, x, y);
@@ -78,10 +107,14 @@ export function MatrixRain({ className }: MatrixRainProps) {
 
     resize();
     window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerleave", handlePointerLeave);
     frameId = window.requestAnimationFrame(draw);
 
     return () => {
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerleave", handlePointerLeave);
       window.cancelAnimationFrame(frameId);
     };
   }, []);

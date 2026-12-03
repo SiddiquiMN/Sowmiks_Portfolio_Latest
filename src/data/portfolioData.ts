@@ -58,6 +58,8 @@ export interface LeadershipItem {
   summary: string;
 }
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const portfolioData = {
   profile: {
     name: "M N Alam Siddiqui",
@@ -94,8 +96,8 @@ export const portfolioData = {
         result: "GPA: 5.00 out of 5.00",
       },
     ] satisfies EducationItem[],
-    avatarPath: "/profile.jpg",
-    resumePath: "/resume.pdf",
+    avatarPath: `${BASE_PATH}/profile.jpg`,
+    resumePath: `${BASE_PATH}/resume.pdf`,
   },
   socials: {
     email: "siddiqui.work26@gmail.com",
