@@ -1,44 +1,50 @@
-import { ArrowUp } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-[#00F815]/15 bg-[#010302]/90 py-8">
-      <div className="mx-auto flex max-w-[1380px] flex-col items-center justify-between gap-4 px-4 font-mono text-xs text-[#9AA29E] sm:flex-row sm:px-8">
-        <p>
-          <span className="text-[#00F815]">&gt;_</span>{" "}
-          {portfolioData.profile.shortName} · {portfolioData.profile.location}
+    <footer className="relative z-10 border-t border-slate-800/90 bg-[#05080B]/95 py-6">
+      <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-center gap-4 px-4 text-center text-sm text-slate-400 sm:px-8 md:grid-cols-3">
+        <p className="text-slate-300 md:justify-self-start md:text-left">
+          Developed by{" "}
+          <span className="font-medium text-emerald-300">
+            {portfolioData.profile.name}
+          </span>
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4">
+
+        <p className="text-slate-300 md:justify-self-center md:text-center">
+          Copyright &copy; 2026. All rights reserved.
+        </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-5 font-medium text-slate-300 md:justify-self-end">
           <a
             href={portfolioData.socials.github}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-[#03E6F2]"
+            className="transition-colors hover:text-emerald-300"
           >
-            GITHUB
+            GitHub
           </a>
           <a
             href={portfolioData.socials.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="transition-colors hover:text-[#03E6F2]"
+            className="transition-colors hover:text-emerald-300"
           >
-            LINKEDIN
+            LinkedIn
           </a>
           <a
             href={`mailto:${portfolioData.socials.email}`}
-            className="transition-colors hover:text-[#00F815]"
+            className="transition-colors hover:text-emerald-300"
           >
-            EMAIL
+            Email
           </a>
           <a
-            href="#"
-            aria-label="Back to top"
-            className="inline-flex items-center gap-1.5 border border-[#00F815]/45 bg-[#00F815]/10 px-3 py-1.5 font-semibold text-[#00F815] transition-all hover:bg-[#00F815]/20 hover:shadow-[0_0_12px_rgba(0,248,21,0.28)]"
+            href={portfolioData.profile.resumePath}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-cyan-300"
           >
-            <ArrowUp className="h-3.5 w-3.5" />
-            TOP
+            Resume
           </a>
         </div>
       </div>

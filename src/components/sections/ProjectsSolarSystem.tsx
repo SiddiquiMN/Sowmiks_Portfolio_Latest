@@ -206,45 +206,45 @@ export function ProjectsSolarSystem({
     <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
       {/* Orbital Solar System: Full-width by default, splits cleanly when a planet is clicked */}
       <HudCard
-        label="ORBITAL_PROJECT_SYSTEM"
+        label="Project Orbit"
         wrapperClassName={
           selectedProject ? "lg:col-span-7 xl:col-span-8" : "lg:col-span-12"
         }
-        className="flex flex-col justify-between border-[#00F815]/55 p-4 shadow-[0_0_38px_rgba(0,248,21,0.14)] sm:p-6"
+        className="flex flex-col justify-between p-4 sm:p-6"
       >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 text-sm">
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#00F815]" />
-            <span className="text-[#B8C4BE]">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <span className="text-slate-200">
               {selectedProject
-                ? `INSPECTING: ${selectedProject.title.toUpperCase()}`
-                : "CLICK ANY ORBITING PLANET TO OPEN PROJECT DETAILS"}
+                ? `Selected: ${selectedProject.title}`
+                : "Click any orbiting planet to explore a project"}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 font-mono text-xs">
             <button
               type="button"
               onClick={() => handleStep(-1)}
               aria-label="Previous project orbit"
-              className="cursor-pointer border border-[#00F815]/35 bg-[#010302] p-1.5 text-[#B8C4BE] transition-colors hover:border-[#00F815] hover:text-[#00F815]"
+              className="cursor-pointer border border-slate-700 bg-[#060B0F] p-1.5 text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
-              className="inline-flex cursor-pointer items-center gap-1.5 border border-[#03E6F2]/50 bg-[#03E6F2]/12 px-3 py-1.5 text-[#03E6F2] transition-colors hover:bg-[#03E6F2]/22"
+              className="inline-flex cursor-pointer items-center gap-1.5 border border-cyan-400/50 bg-cyan-500/12 px-3 py-1.5 text-cyan-300 transition-colors hover:bg-cyan-500/22"
             >
               {isPaused ? (
                 <>
                   <Play className="h-3.5 w-3.5" />
-                  RESUME
+                  Resume
                 </>
               ) : (
                 <>
                   <Pause className="h-3.5 w-3.5" />
-                  PAUSE
+                  Pause
                 </>
               )}
             </button>
@@ -252,7 +252,7 @@ export function ProjectsSolarSystem({
               type="button"
               onClick={() => handleStep(1)}
               aria-label="Next project orbit"
-              className="cursor-pointer border border-[#00F815]/35 bg-[#010302] p-1.5 text-[#B8C4BE] transition-colors hover:border-[#00F815] hover:text-[#00F815]"
+              className="cursor-pointer border border-slate-700 bg-[#060B0F] p-1.5 text-slate-200 transition-colors hover:border-cyan-400 hover:text-cyan-300"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -264,12 +264,12 @@ export function ProjectsSolarSystem({
           onClick={() => {
             if (selectedIndex !== null) setSelectedIndex(null);
           }}
-          className={`relative aspect-[1000/540] w-full overflow-hidden rounded-md border border-[#00F815]/35 bg-[#020503] shadow-[inset_0_0_50px_rgba(0,248,21,0.06)] ${
+          className={`relative aspect-[1000/540] w-full overflow-hidden rounded-md border border-slate-700/80 bg-[#020508] shadow-[inset_0_0_50px_rgba(34,211,238,0.05)] ${
             selectedProject ? "cursor-pointer" : ""
           }`}
           style={{
             backgroundImage:
-              "radial-gradient(ellipse at 50% 50%, rgba(255, 176, 32, 0.14) 0%, rgba(3, 230, 242, 0.09) 38%, rgba(0, 248, 21, 0.05) 66%, rgba(1, 3, 2, 0.99) 100%)",
+              "radial-gradient(ellipse at 50% 50%, rgba(255, 176, 32, 0.13) 0%, rgba(34, 211, 238, 0.08) 38%, rgba(16, 185, 129, 0.04) 66%, rgba(2, 5, 8, 0.99) 100%)",
           }}
         >
           {STARS.map((star, idx) => (
@@ -401,10 +401,10 @@ export function ProjectsSolarSystem({
                 </span>
 
                 <span
-                  className={`mt-1 rounded border px-1.5 py-0.5 font-mono text-[8px] whitespace-nowrap transition-colors sm:mt-1.5 sm:px-2 sm:text-[10px] ${
+                  className={`mt-1 rounded border px-1.5 py-0.5 font-mono text-[9px] whitespace-nowrap transition-colors sm:mt-1.5 sm:px-2 sm:text-[11px] ${
                     isSelected
-                      ? "block border-[#00F815] bg-[#010302]/95 font-semibold text-[#00F815] shadow-[0_0_10px_rgba(0,248,21,0.3)]"
-                      : "hidden border-[#00F815]/30 bg-[#010302]/90 text-[#D0DBD5] group-hover/planet:border-[#03E6F2] group-hover/planet:text-[#03E6F2] sm:block"
+                      ? "block border-emerald-400 bg-[#060B0F] font-semibold text-emerald-300"
+                      : "hidden border-slate-700 bg-[#060B0F]/95 text-slate-100 group-hover/planet:border-cyan-400 group-hover/planet:text-cyan-300 sm:block"
                   }`}
                 >
                   {SHORT_NAMES[project.id] ?? project.title}
@@ -415,7 +415,7 @@ export function ProjectsSolarSystem({
         </div>
 
         {/* Quick Node Selector Strip */}
-        <div className="mt-4 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2">
           {projects.map((project, idx) => (
             <button
               key={project.id}
@@ -423,10 +423,10 @@ export function ProjectsSolarSystem({
               onClick={() =>
                 setSelectedIndex((prev) => (prev === idx ? null : idx))
               }
-              className={`cursor-pointer truncate border px-2 py-1.5 text-left font-mono text-[10px] transition-colors sm:px-2.5 sm:text-[11px] ${
+              className={`cursor-pointer truncate border px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
                 idx === selectedIndex
-                  ? "border-[#00F815] bg-[#00F815]/20 font-semibold text-[#00F815] shadow-[0_0_10px_rgba(0,248,21,0.2)]"
-                  : "border-[#00F815]/25 bg-[#010302] text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#03E6F2]"
+                  ? "border-emerald-400 bg-emerald-500/18 font-semibold text-emerald-300"
+                  : "border-slate-700/85 bg-[#060B0F] text-slate-200 hover:border-cyan-400/60 hover:text-cyan-300"
               }`}
             >
               {String(idx + 1).padStart(2, "0")}.{" "}
@@ -448,9 +448,9 @@ export function ProjectsSolarSystem({
             className="flex min-w-0 lg:col-span-5 xl:col-span-4"
           >
             <HudCard
-              label={`ORBIT_NODE_${String(selectedIndex + 1).padStart(2, "0")} // ${selectedProject.category}`}
+              label={`${String(selectedIndex + 1).padStart(2, "0")} · ${selectedProject.category}`}
               wrapperClassName="w-full"
-              className="flex flex-col justify-between border-[#00F815]/60"
+              className="flex flex-col justify-between"
             >
               <AnimatePresence mode="wait">
                 <motion.div
@@ -464,10 +464,10 @@ export function ProjectsSolarSystem({
                   <div className="space-y-4">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-mono text-[11px] tracking-widest text-[#03E6F2] uppercase">
-                          ACTIVE_ORBITAL_TARGET
+                        <p className="font-mono text-xs tracking-wide text-cyan-300">
+                          {selectedProject.category}
                         </p>
-                        <h3 className="mt-1 font-mono text-xl font-bold text-[#00F815]">
+                        <h3 className="mt-1 font-sans text-xl font-bold text-slate-100">
                           {selectedProject.title}
                         </h3>
                       </div>
@@ -476,24 +476,24 @@ export function ProjectsSolarSystem({
                         onClick={() => setSelectedIndex(null)}
                         aria-label="Close selected project panel"
                         title="Back to full-width orbit"
-                        className="cursor-pointer border border-[#00F815]/35 bg-[#010302] p-1.5 text-[#9AA29E] transition-colors hover:border-[#00F815] hover:text-[#00F815]"
+                        className="cursor-pointer border border-slate-700 bg-[#060B0F] p-1.5 text-slate-300 transition-colors hover:border-cyan-400 hover:text-cyan-300"
                       >
                         <X className="h-4 w-4" />
                       </button>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#C4D0CA]">
+                    <p className="text-[15px] leading-relaxed text-slate-200">
                       {selectedProject.description}
                     </p>
 
-                    <div className="border border-[#00F815]/20 bg-[#010302] p-3.5">
-                      <p className="mb-2 font-mono text-[11px] tracking-wider text-[#03E6F2] uppercase">
-                        SYSTEM_HIGHLIGHTS
+                    <div className="border border-slate-800 bg-[#060B0F] p-4">
+                      <p className="mb-2 font-mono text-xs font-semibold tracking-wider text-cyan-300 uppercase">
+                        Highlights
                       </p>
-                      <ul className="space-y-2 text-xs leading-relaxed text-[#B8C4BE]">
+                      <ul className="space-y-2 text-sm leading-relaxed text-slate-200">
                         {selectedProject.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-2">
-                            <span className="font-mono text-[#00F815]">
+                            <span className="font-mono text-emerald-400">
                               &gt;
                             </span>
                             <span>{item}</span>
@@ -506,7 +506,7 @@ export function ProjectsSolarSystem({
                       {selectedProject.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="border border-[#03E6F2]/30 bg-[#010302] px-2 py-0.5 font-mono text-[11px] text-[#03E6F2]"
+                          className="border border-slate-700/85 bg-[#060B0F] px-2.5 py-1 font-mono text-xs text-cyan-300"
                         >
                           {tech}
                         </span>
@@ -514,16 +514,16 @@ export function ProjectsSolarSystem({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[#00F815]/20 pt-4 font-mono text-[11px]">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 pt-4 font-mono text-xs">
                     {selectedProject.githubUrl ? (
                       <a
                         href={selectedProject.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 border border-[#00F815]/55 bg-[#00F815]/12 px-3 py-1.5 font-semibold text-[#00F815] transition-all hover:bg-[#00F815]/25 hover:shadow-[0_0_12px_rgba(0,248,21,0.3)]"
+                        className="inline-flex items-center gap-1.5 border border-emerald-400/55 bg-emerald-500/12 px-3 py-1.5 font-semibold text-emerald-300 transition-all hover:bg-emerald-500/22"
                       >
                         <Code2 className="h-3.5 w-3.5" />
-                        REPOSITORY
+                        Repository
                       </a>
                     ) : null}
                     {selectedProject.liveUrl ? (
@@ -531,19 +531,19 @@ export function ProjectsSolarSystem({
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 border border-[#03E6F2]/55 bg-[#03E6F2]/12 px-3 py-1.5 font-semibold text-[#03E6F2] transition-all hover:bg-[#03E6F2]/25 hover:shadow-[0_0_12px_rgba(3,230,242,0.3)]"
+                        className="inline-flex items-center gap-1.5 border border-cyan-400/55 bg-cyan-500/12 px-3 py-1.5 font-semibold text-cyan-300 transition-all hover:bg-cyan-500/22"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
-                        LIVE_DEMO
+                        Live Demo
                       </a>
                     ) : null}
                     <button
                       type="button"
                       onClick={() => onInspectProject(selectedProject)}
-                      className="ml-auto inline-flex cursor-pointer items-center gap-1.5 border border-[#00F815]/35 bg-[#010302] px-3 py-1.5 text-[#B8C4BE] transition-colors hover:border-[#00F815] hover:text-[#00F815]"
+                      className="ml-auto inline-flex cursor-pointer items-center gap-1.5 border border-slate-700 bg-[#060B0F] px-3 py-1.5 text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
                     >
                       <FolderOpen className="h-3.5 w-3.5" />
-                      OPEN_DIR
+                      Details
                     </button>
                   </div>
                 </motion.div>

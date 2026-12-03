@@ -165,11 +165,11 @@ export function InteractiveCLI() {
   };
 
   return (
-    <HudCard label="INTERACTIVE_SHELL" className="p-4 font-mono text-xs">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#00F815]/15 pb-2.5 text-[#9AA29E]">
-        <span className="flex items-center gap-2 text-[#00F815]">
-          <Terminal className="h-3.5 w-3.5" />
-          SYSTEM_CLI
+    <HudCard label="Interactive Terminal" className="p-4 font-mono text-sm sm:p-5">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 text-slate-400">
+        <span className="flex items-center gap-2 text-xs font-semibold tracking-wide text-cyan-300 uppercase">
+          <Terminal className="h-4 w-4" />
+          Quick Shell
         </span>
 
         <div className="flex flex-wrap items-center gap-1.5">
@@ -178,10 +178,10 @@ export function InteractiveCLI() {
             return (
               <span
                 key={cmd}
-                className={`select-none border px-2 py-0.5 text-[10px] transition-colors ${
+                className={`select-none rounded-xs border px-2 py-0.5 text-xs transition-colors ${
                   isActive
-                    ? "border-[#00F815] bg-[#00F815]/18 font-semibold text-[#00F815] shadow-[0_0_8px_rgba(0,248,21,0.25)]"
-                    : "border-[#00F815]/20 bg-[#010302] text-[#9AA29E]/80"
+                    ? "border-emerald-400/70 bg-emerald-500/15 font-semibold text-emerald-300"
+                    : "border-slate-700/80 bg-[#060B0F] text-slate-300"
                 }`}
               >
                 {cmd}
@@ -199,10 +199,10 @@ export function InteractiveCLI() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.16 }}
-            className="mb-3 space-y-1.5 break-words"
+            className="mb-3 space-y-2 break-words"
           >
-            <p className="text-[#00F815]">
-              <span className="text-[#03E6F2]">
+            <p className="text-sm text-emerald-300">
+              <span className="text-cyan-300">
                 {portfolioData.profile.handle}
               </span>
               :~$ {active.command}
@@ -210,15 +210,15 @@ export function InteractiveCLI() {
             <div
               className={
                 active.twoColumns
-                  ? "grid gap-x-6 gap-y-1 pl-3 sm:grid-cols-2"
-                  : "space-y-1 pl-3"
+                  ? "grid gap-x-6 gap-y-1.5 pl-3 text-sm sm:grid-cols-2"
+                  : "space-y-1.5 pl-3 text-sm"
               }
             >
               {active.lines.map((line, lineIdx) => (
                 <p
                   key={lineIdx}
                   className={
-                    active.isError ? "text-amber-400" : "text-[#B8C4BE]"
+                    active.isError ? "text-amber-400" : "text-slate-200"
                   }
                 >
                   {line}
@@ -227,7 +227,7 @@ export function InteractiveCLI() {
             </div>
           </motion.div>
         ) : (
-          <p className="mb-3 pl-1 text-[#9AA29E]/75">
+          <p className="mb-3 pl-1 text-sm text-slate-400">
             Terminal cleared. Type a command below or &quot;help&quot;.
           </p>
         )}
@@ -235,16 +235,16 @@ export function InteractiveCLI() {
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-2 border-t border-[#00F815]/15 pt-2.5"
+        className="flex items-center gap-2 border-t border-slate-800 pt-3"
       >
-        <span className="text-[#00F815]">&gt;</span>
+        <span className="text-emerald-400">&gt;</span>
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type a command (e.g. help, skills, ls projects)..."
-          className="min-w-0 w-full bg-transparent text-[#F8F8F8] placeholder-[#9AA29E]/60 focus:outline-none"
+          className="min-w-0 w-full bg-transparent text-sm text-slate-100 placeholder-slate-400 focus:outline-none"
           aria-label="Terminal command input"
         />
       </form>

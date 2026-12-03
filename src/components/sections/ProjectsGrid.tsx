@@ -56,48 +56,46 @@ export function ProjectsGrid() {
       className="relative z-10 mx-auto max-w-[1380px] px-4 py-12 sm:px-8 sm:py-16"
     >
       <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
-          <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
-            04 // FEATURED_DEPLOYMENTS
+        <div className="inline-block rounded-md border border-slate-700/75 bg-[#080D11]/95 px-4 py-3">
+          <p className="font-mono text-xs tracking-widest text-cyan-300 uppercase">
+            04 · Projects
           </p>
-          <h2 className="mt-1 font-mono text-2xl font-bold text-[#F8F8F8] sm:text-3xl">
+          <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
             Software &amp; SQA Projects
           </h2>
         </div>
 
-        <div className="inline-flex w-fit items-center border border-[#00F815]/35 bg-[#070D0A] p-1 font-mono text-xs">
+        <div className="inline-flex w-fit items-center border border-slate-700 bg-[#0D1318] p-1 font-mono text-xs">
           <button
             type="button"
             onClick={() => setViewMode("orbit")}
             className={`inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 transition-colors ${
               viewMode === "orbit"
-                ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
-                : "text-[#9AA29E] hover:text-[#F8F8F8]"
+                ? "bg-emerald-500/20 font-semibold text-emerald-300"
+                : "text-slate-300 hover:text-slate-100"
             }`}
           >
             <Orbit className="h-3.5 w-3.5" />
-            ORBITAL_VIEW
+            Orbit View
           </button>
           <button
             type="button"
             onClick={() => setViewMode("grid")}
             className={`inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 transition-colors ${
               viewMode === "grid"
-                ? "bg-[#00F815]/20 font-semibold text-[#00F815]"
-                : "text-[#9AA29E] hover:text-[#F8F8F8]"
+                ? "bg-emerald-500/20 font-semibold text-emerald-300"
+                : "text-slate-300 hover:text-slate-100"
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
-            FOLDER_GRID
+            Grid View
           </button>
         </div>
       </div>
 
       {viewMode === "grid" ? (
-        <div className="mb-6 flex flex-wrap items-center gap-2 border-y border-[#00F815]/15 bg-[#010302]/85 py-3">
-          <span className="mr-1 font-mono text-[11px] text-[#03E6F2]">
-            FILTER:
-          </span>
+        <div className="mb-6 flex flex-wrap items-center gap-2 border-y border-slate-800 bg-[#05080B]/90 py-3">
+          <span className="mr-1 font-mono text-xs text-cyan-300">Filter:</span>
           {CATEGORIES.map((category) => (
             <button
               key={category}
@@ -105,8 +103,8 @@ export function ProjectsGrid() {
               onClick={() => setActiveCategory(category)}
               className={`cursor-pointer border px-3 py-1.5 font-mono text-xs transition-colors ${
                 activeCategory === category
-                  ? "border-[#00F815] bg-[#00F815]/20 font-semibold text-[#00F815] shadow-[0_0_12px_rgba(0,248,21,0.2)]"
-                  : "border-[#00F815]/25 bg-[#070D0A]/95 text-[#B8C4BE] hover:border-[#03E6F2]/60 hover:text-[#F8F8F8]"
+                  ? "border-emerald-400/70 bg-emerald-500/15 font-semibold text-emerald-300"
+                  : "border-slate-700 bg-[#0D1318] text-slate-200 hover:border-cyan-400/60 hover:text-cyan-300"
               }`}
             >
               {category}
@@ -119,88 +117,88 @@ export function ProjectsGrid() {
         <ProjectsSolarSystem onInspectProject={setSelectedProject} />
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project) => (
-          <HudCard
-            key={project.id}
-            label={project.category}
-            onClick={() => setSelectedProject(project)}
-            className="flex cursor-pointer flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-mono text-lg font-semibold text-[#F8F8F8] transition-colors group-hover:text-[#00F815]">
-                  {project.title}
-                </h3>
-                <FolderOpen className="mt-1 h-4 w-4 shrink-0 text-[#03E6F2]/70 transition-colors group-hover:text-[#00F815]" />
-              </div>
-
-              <p className="mt-2 text-sm leading-relaxed text-[#B8C4BE]">
-                {project.description}
-              </p>
-
-              <ul className="mt-4 space-y-1.5 text-xs text-[#9AA29E]">
-                {project.highlights.map((item) => (
-                  <li key={item} className="flex items-start gap-2">
-                    <span className="text-[#00F815]">&gt;</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-5">
-              <div className="flex flex-wrap gap-1.5">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="border border-[#03E6F2]/25 bg-[#010302] px-2 py-0.5 font-mono text-[11px] text-[#03E6F2]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#00F815]/15 pt-3.5 font-mono text-[10px] sm:flex-nowrap sm:text-[11px]">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {project.githubUrl ? (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap border border-[#00F815]/55 bg-[#00F815]/12 px-2 py-1.5 font-semibold text-[#00F815] transition-all hover:bg-[#00F815]/25 hover:shadow-[0_0_12px_rgba(0,248,21,0.3)]"
-                    >
-                      <Code2 className="h-3 w-3" />
-                      REPOSITORY
-                    </a>
-                  ) : null}
-                  {project.liveUrl ? (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap border border-[#03E6F2]/55 bg-[#03E6F2]/12 px-2 py-1.5 font-semibold text-[#03E6F2] transition-all hover:bg-[#03E6F2]/25 hover:shadow-[0_0_12px_rgba(3,230,242,0.3)]"
-                    >
-                      <ExternalLink className="h-3 w-3" />
-                      LIVE_DEMO
-                    </a>
-                  ) : null}
+          {filteredProjects.map((project) => (
+            <HudCard
+              key={project.id}
+              label={project.category}
+              onClick={() => setSelectedProject(project)}
+              className="flex cursor-pointer flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className="font-sans text-lg font-semibold text-slate-100 transition-colors group-hover:text-emerald-300">
+                    {project.title}
+                  </h3>
+                  <FolderOpen className="mt-1 h-4 w-4 shrink-0 text-cyan-400/70 transition-colors group-hover:text-emerald-300" />
                 </div>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedProject(project);
-                  }}
-                  className="shrink-0 cursor-pointer whitespace-nowrap border border-[#00F815]/30 bg-[#010302] px-2 py-1.5 text-[#B8C4BE] transition-colors hover:border-[#00F815]/70 hover:text-[#00F815]"
-                >
-                  OPEN_DIR
-                </button>
+
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-200">
+                  {project.description}
+                </p>
+
+                <ul className="mt-4 space-y-2 text-sm text-slate-300">
+                  {project.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="text-cyan-400">&gt;</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          </HudCard>
-        ))}
+
+              <div className="mt-5">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-xs border border-slate-700/85 bg-[#060B0F] px-2.5 py-1 font-mono text-xs text-cyan-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3.5 font-mono text-xs sm:flex-nowrap">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {project.githubUrl ? (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-emerald-400/50 bg-emerald-500/12 px-2.5 py-1.5 font-semibold text-emerald-300 transition-all hover:bg-emerald-500/22"
+                      >
+                        <Code2 className="h-3.5 w-3.5" />
+                        Repository
+                      </a>
+                    ) : null}
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border border-cyan-400/50 bg-cyan-500/12 px-2.5 py-1.5 font-semibold text-cyan-300 transition-all hover:bg-cyan-500/22"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Live Demo
+                      </a>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedProject(project);
+                    }}
+                    className="shrink-0 cursor-pointer whitespace-nowrap border border-slate-700 bg-[#060B0F] px-2.5 py-1.5 text-slate-200 transition-colors hover:border-cyan-400/60 hover:text-cyan-300"
+                  >
+                    Details
+                  </button>
+                </div>
+              </div>
+            </HudCard>
+          ))}
         </div>
       )}
 
@@ -211,48 +209,48 @@ export function ProjectsGrid() {
               aria-modal="true"
               aria-label={selectedProject.title}
               onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-[#010302]/82 p-4"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#05080B]/85 p-4"
             >
-              <MatrixRain className="z-0 opacity-75" />
+              <MatrixRain className="z-0 opacity-40" />
               <div
                 onClick={(e) => e.stopPropagation()}
                 className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto"
               >
                 <HudCard
-                  label={`PROJECT_INSPECTOR // ${selectedProject.category}`}
-                  className="space-y-5 border-[#00F815]/70 bg-[#070D0A]/94 shadow-[0_0_40px_rgba(0,248,21,0.22)]"
+                  label={selectedProject.category}
+                  className="space-y-5 border-slate-600 bg-[#0D1318] shadow-[0_20px_50px_rgba(0,0,0,0.75)]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="font-mono text-xl font-bold text-[#00F815]">
+                      <h3 className="font-sans text-xl font-bold text-slate-100 sm:text-2xl">
                         {selectedProject.title}
                       </h3>
-                      <p className="mt-1 font-mono text-xs text-[#03E6F2]">
-                        CATEGORY: {selectedProject.category}
+                      <p className="mt-1 font-mono text-xs text-cyan-300">
+                        {selectedProject.category}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setSelectedProject(null)}
                       aria-label="Close project details"
-                      className="cursor-pointer border border-[#00F815]/35 bg-[#010302] p-1.5 text-[#9AA29E] transition-colors hover:border-[#00F815] hover:text-[#00F815]"
+                      className="cursor-pointer border border-slate-700 bg-[#060B0F] p-1.5 text-slate-300 transition-colors hover:border-cyan-400 hover:text-cyan-300"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
 
-                  <p className="text-sm leading-relaxed text-[#D0DBD5]">
+                  <p className="text-[15px] leading-relaxed text-slate-200 sm:text-base">
                     {selectedProject.description}
                   </p>
 
-                  <div className="border border-[#00F815]/20 bg-[#010302]/95 p-4">
-                    <p className="mb-2 font-mono text-xs tracking-wider text-[#03E6F2] uppercase">
-                      KEY_IMPLEMENTATION_HIGHLIGHTS
+                  <div className="border border-slate-800 bg-[#060B0F] p-4">
+                    <p className="mb-2.5 font-mono text-xs font-semibold tracking-wider text-cyan-300 uppercase">
+                      Key Highlights
                     </p>
-                    <ul className="space-y-2 text-sm text-[#B8C4BE]">
+                    <ul className="space-y-2 text-sm leading-relaxed text-slate-200">
                       {selectedProject.highlights.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
-                          <span className="font-mono text-[#00F815]">&gt;</span>
+                          <span className="font-mono text-emerald-400">&gt;</span>
                           <span>{item}</span>
                         </li>
                       ))}
@@ -263,23 +261,23 @@ export function ProjectsGrid() {
                     {selectedProject.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="border border-[#03E6F2]/35 bg-[#010302] px-2.5 py-1 font-mono text-xs text-[#03E6F2]"
+                        className="border border-slate-700 bg-[#060B0F] px-3 py-1 font-mono text-xs text-cyan-300"
                       >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 border-t border-[#00F815]/20 pt-4 font-mono text-xs">
+                  <div className="flex flex-wrap items-center gap-3 border-t border-slate-800 pt-4 font-mono text-xs">
                     {selectedProject.githubUrl ? (
                       <a
                         href={selectedProject.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 border border-[#00F815]/60 bg-[#00F815]/15 px-4 py-2 font-semibold text-[#00F815] transition-all hover:bg-[#00F815]/25 hover:shadow-[0_0_16px_rgba(0,248,21,0.3)]"
+                        className="inline-flex items-center gap-2 border border-emerald-400/55 bg-emerald-500/15 px-4 py-2 font-semibold text-emerald-300 transition-all hover:bg-emerald-500/25"
                       >
                         <Code2 className="h-4 w-4" />
-                        VIEW REPOSITORY
+                        View Repository
                       </a>
                     ) : null}
                     {selectedProject.liveUrl ? (
@@ -287,10 +285,10 @@ export function ProjectsGrid() {
                         href={selectedProject.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 border border-[#03E6F2]/60 bg-[#03E6F2]/15 px-4 py-2 font-semibold text-[#03E6F2] transition-all hover:bg-[#03E6F2]/25 hover:shadow-[0_0_16px_rgba(3,230,242,0.3)]"
+                        className="inline-flex items-center gap-2 border border-cyan-400/55 bg-cyan-500/15 px-4 py-2 font-semibold text-cyan-300 transition-all hover:bg-cyan-500/25"
                       >
                         <ExternalLink className="h-4 w-4" />
-                        OPEN LIVE DEMO
+                        Open Live Demo
                       </a>
                     ) : null}
                   </div>

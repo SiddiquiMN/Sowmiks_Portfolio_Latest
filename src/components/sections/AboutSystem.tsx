@@ -8,55 +8,55 @@ export function AboutSystem() {
       id="about"
       className="relative z-10 mx-auto max-w-[1380px] px-4 py-12 sm:px-8 sm:py-16"
     >
-      <div className="mb-8 inline-block rounded-md border border-[#00F815]/20 bg-[#010302]/90 px-4 py-2.5">
-        <p className="font-mono text-xs tracking-widest text-[#03E6F2] uppercase">
-          01 // SYSTEM_PROFILE
+      <div className="mb-8 inline-block rounded-md border border-slate-700/75 bg-[#080D11]/95 px-4 py-3">
+        <p className="font-mono text-xs tracking-widest text-cyan-300 uppercase">
+          01 · Background
         </p>
-        <h2 className="mt-1 font-mono text-2xl font-bold text-[#F8F8F8] sm:text-3xl">
+        <h2 className="mt-1 font-sans text-2xl font-bold tracking-tight text-slate-100 sm:text-3xl">
           Education &amp; Leadership
         </h2>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <HudCard label="EDUCATION_HISTORY">
-          <GraduationCap className="mb-3 h-6 w-6 text-[#00F815]" />
+        <HudCard label="Education">
+          <GraduationCap className="mb-3 h-6 w-6 text-emerald-400" />
           <div className="space-y-4">
             {portfolioData.profile.educationHistory.map((edu) => (
               <div
                 key={edu.id}
-                className="border-l border-[#00F815]/35 pl-3"
+                className="border-l-2 border-slate-700 pl-3.5"
               >
-                <h3 className="font-mono text-sm font-semibold text-[#F8F8F8]">
+                <h3 className="font-sans text-base font-semibold text-slate-100">
                   {edu.degree}
                 </h3>
-                <p className="mt-0.5 text-xs font-medium text-[#03E6F2]">
+                <p className="mt-0.5 text-sm font-medium text-cyan-300">
                   {edu.institution}
                 </p>
-                <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#9AA29E]">
+                <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-slate-300">
                   <span>{edu.period}</span>
-                  <span className="text-[#00F815]">·</span>
-                  <span className="text-[#00F815]">{edu.result}</span>
+                  <span className="text-slate-500">·</span>
+                  <span className="text-emerald-300">{edu.result}</span>
                 </div>
               </div>
             ))}
           </div>
         </HudCard>
 
-        <HudCard label="LEADERSHIP_AND_AWARDS">
-          <Award className="mb-3 h-6 w-6 text-[#03E6F2]" />
-          <div className="space-y-3.5">
+        <HudCard label="Leadership & Awards">
+          <Award className="mb-3 h-6 w-6 text-cyan-400" />
+          <div className="space-y-4">
             {portfolioData.leadership.map((item) => (
               <div
                 key={item.role}
-                className="border-l border-[#00F815]/35 pl-3"
+                className="border-l-2 border-slate-700 pl-3.5"
               >
-                <h3 className="font-mono text-sm font-semibold text-[#F8F8F8]">
+                <h3 className="font-sans text-base font-semibold text-slate-100">
                   {item.role}
                 </h3>
-                <p className="font-mono text-[11px] text-[#00F815]">
+                <p className="font-mono text-xs text-emerald-300">
                   {item.organization} · {item.period}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-[#9AA29E]">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-200">
                   {item.summary}
                 </p>
               </div>
@@ -65,27 +65,27 @@ export function AboutSystem() {
         </HudCard>
 
         <HudCard
-          label="ENGINEERING_FOCUS"
+          label="Core Focus"
           wrapperClassName="md:col-span-2 lg:col-span-1"
         >
-          <Cpu className="mb-3 h-6 w-6 text-[#00F815]" />
-          <h3 className="font-mono text-base font-semibold text-[#F8F8F8]">
+          <Cpu className="mb-3 h-6 w-6 text-emerald-400" />
+          <h3 className="font-sans text-lg font-semibold text-slate-100">
             Production Backend &amp; Quality
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-[#9AA29E]">
-            Building maintainable PHP/Laravel ERP modules and full-stack
-            Next.js / ASP.NET Core applications backed by clean schemas, role-based
-            access control, and structured SQA &amp; security verification.
+          <p className="mt-2 text-[15px] leading-relaxed text-slate-200">
+            Designing clean PHP and Laravel ERP modules alongside Next.js and
+            ASP.NET Core applications, backed by solid database modeling,
+            role-based access control, and thorough SQA &amp; security checks.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2 font-mono text-[11px]">
-            <span className="border border-[#00F815]/25 bg-[#010302] px-2 py-1 text-[#00F815]">
-              ERP Workflows
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium">
+            <span className="rounded-sm border border-slate-700 bg-[#060B0F] px-3 py-1.5 text-slate-200">
+              ERP Systems
             </span>
-            <span className="border border-[#03E6F2]/25 bg-[#010302] px-2 py-1 text-[#03E6F2]">
+            <span className="rounded-sm border border-cyan-500/35 bg-[#060B0F] px-3 py-1.5 text-cyan-300">
               API &amp; Security QA
             </span>
-            <span className="border border-[#00F815]/25 bg-[#010302] px-2 py-1 text-[#00F815]">
-              IEEE / Springer Author
+            <span className="rounded-sm border border-emerald-500/35 bg-[#060B0F] px-3 py-1.5 text-emerald-300">
+              IEEE &amp; Springer Author
             </span>
           </div>
         </HudCard>

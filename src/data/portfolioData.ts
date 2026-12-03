@@ -65,8 +65,8 @@ export const portfolioData = {
     handle: "~/siddiquimn",
     role: "Backend & Full-Stack Software Engineer",
     tagline:
-      "PHP & Laravel ERP Systems · Next.js & ASP.NET Core · SQA & Security Testing",
-    bio: "CSE graduate from MIST currently working as a Backend Developer at EndowTech, Endow Corporation Ltd. Experienced in building scalable ERP workflows, database-driven web applications (MySQL, MariaDB, Oracle, MongoDB), full-stack TypeScript/.NET systems, and structured software quality & security testing.",
+      "PHP & Laravel ERP · Next.js & ASP.NET Core · SQA & Security Testing",
+    bio: "Computer Science graduate from MIST, currently working as a Backend Developer at EndowTech, Endow Corporation Ltd. I build PHP and Laravel ERP modules, work across MySQL, MariaDB, Oracle, and MongoDB, and enjoy full-stack TypeScript/.NET development along with hands-on SQA and security testing.",
     location: "Dhaka, Bangladesh",
     educationHistory: [
       {
@@ -142,7 +142,7 @@ export const portfolioData = {
   skills: [
     {
       id: "backend",
-      code: "MOD_01",
+      code: "Backend",
       title: "Backend & Core Languages",
       items: [
         "PHP",
@@ -159,8 +159,8 @@ export const portfolioData = {
     },
     {
       id: "frontend",
-      code: "MOD_02",
-      title: "Frontend & Mobile Engineering",
+      code: "Frontend & Mobile",
+      title: "Frontend & Mobile Development",
       items: [
         "Next.js",
         "React",
@@ -176,7 +176,7 @@ export const portfolioData = {
     },
     {
       id: "databases",
-      code: "MOD_03",
+      code: "Data & ML",
       title: "Databases, BI & Machine Learning",
       items: [
         "MySQL",
@@ -191,8 +191,8 @@ export const portfolioData = {
     },
     {
       id: "sqa-devops",
-      code: "MOD_04",
-      title: "SQA, DevOps & Network Tools",
+      code: "Testing & Tools",
+      title: "SQA, DevOps & Networking Tools",
       items: [
         "Git & GitHub",
         "Docker",

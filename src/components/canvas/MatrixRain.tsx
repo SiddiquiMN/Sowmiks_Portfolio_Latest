@@ -41,7 +41,7 @@ export function MatrixRain({ className }: MatrixRainProps) {
       if (now - lastTick < stepMs) return;
       lastTick = now;
 
-      ctx.fillStyle = "rgba(1, 3, 2, 0.12)";
+      ctx.fillStyle = "rgba(5, 8, 11, 0.13)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
@@ -51,18 +51,17 @@ export function MatrixRain({ className }: MatrixRainProps) {
         const x = i * fontSize;
         const y = drops[i] * fontSize;
 
-        // Bright highlighted leading bit, vivid green/cyan binary trail
         const roll = Math.random();
         if (roll > 0.88) {
-          ctx.fillStyle = "rgba(195, 255, 205, 0.95)";
-          ctx.shadowColor = "rgba(0, 248, 21, 0.85)";
-          ctx.shadowBlur = 8;
-        } else if (roll > 0.72) {
-          ctx.fillStyle = "rgba(3, 230, 242, 0.72)";
-          ctx.shadowColor = "rgba(3, 230, 242, 0.45)";
+          ctx.fillStyle = "rgba(226, 232, 240, 0.82)";
+          ctx.shadowColor = "rgba(34, 211, 238, 0.55)";
+          ctx.shadowBlur = 7;
+        } else if (roll > 0.65) {
+          ctx.fillStyle = "rgba(34, 211, 238, 0.58)";
+          ctx.shadowColor = "rgba(34, 211, 238, 0.35)";
           ctx.shadowBlur = 4;
         } else {
-          ctx.fillStyle = "rgba(0, 248, 21, 0.65)";
+          ctx.fillStyle = "rgba(16, 185, 129, 0.52)";
           ctx.shadowBlur = 0;
         }
 
@@ -92,7 +91,7 @@ export function MatrixRain({ className }: MatrixRainProps) {
       ref={canvasRef}
       aria-hidden="true"
       className={twMerge(
-        clsx("pointer-events-none fixed inset-0 z-0 opacity-60", className)
+        clsx("pointer-events-none fixed inset-0 z-0 opacity-55", className)
       )}
     />
   );

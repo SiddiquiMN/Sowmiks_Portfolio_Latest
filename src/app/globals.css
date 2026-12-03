@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --cyber-bg: #010302;
-  --cyber-surface: #070d0a;
-  --cyber-green: #00f815;
-  --cyber-cyan: #03e6f2;
-  --cyber-green-dark: #1e6025;
-  --cyber-green-mid: #059e12;
-  --cyber-text: #f8f8f8;
-  --cyber-muted: #9aa29e;
-  --cyber-border: rgba(0, 248, 21, 0.16);
+  --cyber-bg: #05080b;
+  --cyber-surface: #0d1318;
+  --cyber-green: #10b981;
+  --cyber-cyan: #22d3ee;
+  --cyber-green-dark: #064e3b;
+  --cyber-green-mid: #059669;
+  --cyber-text: #f1f5f9;
+  --cyber-muted: #cbd5e1;
+  --cyber-border: rgba(148, 163, 184, 0.24);
 }
 
 @theme inline {
@@ -27,14 +27,15 @@
 
 html {
   color-scheme: dark;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--cyber-bg);
   color: var(--cyber-text);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 .hud-clip {
@@ -65,20 +66,10 @@ body {
 
 .neon-glow {
   box-shadow:
-    0 0 18px rgba(0, 248, 21, 0.2),
-    inset 0 0 14px rgba(0, 248, 21, 0.06);
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    0 0 18px rgba(16, 185, 129, 0.08);
 }
 
 .neon-text-glow {
-  text-shadow: 0 0 12px rgba(0, 248, 21, 0.5);
-}
-
-.scanline-overlay {
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 2px,
-    rgba(0, 248, 21, 0.025) 3px,
-    transparent 4px
-  );
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
 }

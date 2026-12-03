@@ -70,19 +70,19 @@ export function GlitchText({
           {word.split("").map((char, charIdx) => (
             <span
               key={`${wordIdx}-${charIdx}`}
-              className="group/target relative inline-block cursor-crosshair px-[2px] transition-all duration-250 ease-out hover:z-20 hover:scale-105 hover:bg-[#FF2A3B]/10 hover:text-[#FF3B4E] hover:duration-0 hover:[text-shadow:0_0_12px_rgba(255,59,78,0.65)]"
+              className="group/target relative inline-block cursor-crosshair px-[2px] transition-all duration-250 ease-out hover:z-20 hover:scale-105 hover:bg-[#7F1D1D]/20 hover:text-[#B91C1C] hover:duration-0 hover:[text-shadow:0_0_12px_rgba(153,27,27,0.75)]"
             >
-              {/* Subtle faded target-lock reticle centered in the middle of the letter */}
+              {/* Dark-red target-lock reticle centered behind the individual letter */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 z-0 flex -translate-x-1/2 -translate-y-1/2 scale-75 items-center justify-center opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-45 group-hover/target:duration-0"
+                className="pointer-events-none absolute top-1/2 left-1/2 z-0 flex -translate-x-1/2 -translate-y-1/2 scale-75 items-center justify-center opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-55 group-hover/target:duration-0"
               >
                 <svg
                   width="26"
                   height="26"
                   viewBox="0 0 24 24"
                   fill="none"
-                  className="animate-spin text-[#FF3B4E] [animation-duration:4s]"
+                  className="animate-spin text-[#991B1B] [animation-duration:4s]"
                 >
                   <circle
                     cx="12"
@@ -94,36 +94,36 @@ export function GlitchText({
                   />
                   <path
                     d="M12 2V6M12 18V22M2 12H6M18 12H22"
-                    stroke="#FF6B4A"
+                    stroke="#7F1D1D"
                     strokeWidth="1.6"
                     strokeLinecap="round"
                   />
-                  <circle cx="12" cy="12" r="1.8" fill="#FF3B4E" />
+                  <circle cx="12" cy="12" r="1.8" fill="#991B1B" />
                 </svg>
               </span>
 
-              {/* Subtle faded target-lock corner brackets */}
+              {/* Dark-red target-lock corner brackets */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-0.5 -left-0.5 h-2 w-2 scale-125 border-t border-l border-[#FF3B4E] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-60 group-hover/target:duration-0"
+                className="pointer-events-none absolute -top-0.5 -left-0.5 h-2 w-2 scale-125 border-t border-l border-[#991B1B] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-70 group-hover/target:duration-0"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-0.5 -right-0.5 h-2 w-2 scale-125 border-t border-r border-[#FF3B4E] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-60 group-hover/target:duration-0"
+                className="pointer-events-none absolute -top-0.5 -right-0.5 h-2 w-2 scale-125 border-t border-r border-[#991B1B] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-70 group-hover/target:duration-0"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-0.5 -left-0.5 h-2 w-2 scale-125 border-b border-l border-[#FF6B4A] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-60 group-hover/target:duration-0"
+                className="pointer-events-none absolute -bottom-0.5 -left-0.5 h-2 w-2 scale-125 border-b border-l border-[#7F1D1D] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-70 group-hover/target:duration-0"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-0.5 -bottom-0.5 h-2 w-2 scale-125 border-r border-b border-[#FF6B4A] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-60 group-hover/target:duration-0"
+                className="pointer-events-none absolute -right-0.5 -bottom-0.5 h-2 w-2 scale-125 border-r border-b border-[#7F1D1D] opacity-0 transition-all duration-200 group-hover/target:scale-100 group-hover/target:opacity-70 group-hover/target:duration-0"
               />
 
-              {/* Subtle horizontal laser line across middle of letter */}
+              {/* Subtle dark-red laser line across middle of letter */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 -right-0.5 -left-0.5 z-0 h-px -translate-y-1/2 scale-x-0 bg-gradient-to-r from-transparent via-[#FF3B4E]/50 to-transparent opacity-0 transition-all duration-200 group-hover/target:scale-x-100 group-hover/target:opacity-100 group-hover/target:duration-0"
+                className="pointer-events-none absolute top-1/2 -right-0.5 -left-0.5 z-0 h-px -translate-y-1/2 scale-x-0 bg-gradient-to-r from-transparent via-[#991B1B]/65 to-transparent opacity-0 transition-all duration-200 group-hover/target:scale-x-100 group-hover/target:opacity-100 group-hover/target:duration-0"
               />
 
               <span className="relative z-10">{char}</span>

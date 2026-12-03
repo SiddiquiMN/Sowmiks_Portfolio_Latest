@@ -19,11 +19,11 @@ export function CyberButton({
     <button
       className={twMerge(
         clsx(
-          "hud-clip-sm inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase transition-all duration-200",
+          "hud-clip-sm inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-2.5 font-sans text-sm font-semibold tracking-wide transition-all duration-200",
           variant === "primary" &&
-            "border border-[#00F815]/60 bg-[#00F815]/15 text-[#00F815] hover:bg-[#00F815]/25 hover:shadow-[0_0_18px_rgba(0,248,21,0.35)]",
+            "border border-emerald-400/60 bg-emerald-500/18 text-emerald-300 hover:bg-emerald-500/28 hover:shadow-[0_0_16px_rgba(16,185,129,0.25)]",
           variant === "secondary" &&
-            "border border-[#03E6F2]/50 bg-[#070D0A]/90 text-[#03E6F2] hover:bg-[#03E6F2]/15 hover:shadow-[0_0_16px_rgba(3,230,242,0.3)]",
+            "border border-slate-600 bg-[#080D11] text-slate-200 hover:border-cyan-400/60 hover:bg-cyan-500/12 hover:text-cyan-200",
           className
         )
       )}

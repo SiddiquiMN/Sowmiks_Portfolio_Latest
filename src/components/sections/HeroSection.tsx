@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Download, Mail, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, Download, Mail, MapPin } from "lucide-react";
 import { portfolioData } from "@/data/portfolioData";
 import { CyberButton } from "@/components/ui/CyberButton";
 import { GlitchText } from "@/components/ui/GlitchText";
@@ -20,38 +20,38 @@ export function HeroSection() {
           className="flex min-w-0 md:col-span-7"
         >
           <HudCard
-            label="SYSTEM_OVERVIEW"
+            label="Overview"
             wrapperClassName="w-full"
-            className="flex flex-col justify-between space-y-5 sm:space-y-6"
+            className="flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4 sm:space-y-5">
-              <p className="inline-flex max-w-full items-center gap-2 border border-[#00F815]/40 bg-[#010302] px-2.5 py-1 font-mono text-[10px] text-[#00F815] sm:px-3 sm:text-xs">
-                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#00F815]" />
-                <span className="truncate">BACKEND DEVELOPER @ ENDOWTECH</span>
+              <p className="inline-flex max-w-full items-center gap-2 rounded-sm border border-emerald-500/35 bg-[#060B0F] px-3 py-1 font-mono text-xs text-emerald-300">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                <span className="truncate">Backend Developer at EndowTech</span>
               </p>
 
-              <div className="space-y-2 sm:space-y-2.5">
-                <h1 className="text-[26px] leading-tight font-bold tracking-tight text-[#F8F8F8] sm:text-4xl lg:text-5xl">
+              <div className="space-y-2.5">
+                <h1 className="text-[28px] leading-tight font-bold tracking-tight text-slate-100 sm:text-4xl lg:text-5xl">
                   <GlitchText
                     text={portfolioData.profile.shortName}
                     targetLockOnHover
-                    className="neon-text-glow text-[#00F815]"
+                    className="neon-text-glow text-emerald-400"
                   />
                 </h1>
-                <p className="text-lg font-semibold text-[#F8F8F8] sm:text-xl lg:text-2xl">
+                <p className="font-sans text-xl font-semibold text-slate-100 sm:text-2xl">
                   {portfolioData.profile.role}
                 </p>
-                <p className="font-mono text-[11px] tracking-wide text-[#03E6F2] sm:text-xs">
+                <p className="font-mono text-xs tracking-wide text-cyan-300 sm:text-sm">
                   {portfolioData.profile.tagline}
                 </p>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#C4D0CA] sm:text-base">
+              <p className="font-sans text-[15px] leading-relaxed text-slate-200 sm:text-base">
                 {portfolioData.profile.bio}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-3 border-t border-[#00F815]/15 pt-4">
+            <div className="flex flex-wrap gap-3 border-t border-slate-800 pt-5">
               <a href="#projects">
                 <CyberButton type="button">
                   View Projects
@@ -71,7 +71,7 @@ export function HeroSection() {
               >
                 <CyberButton type="button" variant="secondary">
                   <Download className="h-4 w-4" />
-                  CV / Resume
+                  Resume / CV
                 </CyberButton>
               </a>
             </div>
@@ -85,11 +85,11 @@ export function HeroSection() {
           className="mx-auto flex w-full max-w-[390px] min-w-0 md:col-span-5 md:max-w-none"
         >
           <HudCard
-            label="IDENTITY_PROFILE"
+            label="Profile"
             wrapperClassName="w-full"
-            className="flex flex-col justify-between border-[#00F815]/55 p-4 shadow-[0_0_38px_rgba(0,248,21,0.18)]"
+            className="flex flex-col justify-between p-4 sm:p-5"
           >
-            <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-md border-2 border-[#00F815]/60 bg-[#010302] shadow-[0_0_32px_rgba(0,248,21,0.22)]">
+            <div className="relative mx-auto aspect-square w-full overflow-hidden rounded-md border border-slate-700/85 bg-[#05080B] shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
               <Image
                 src={portfolioData.profile.avatarPath}
                 alt={portfolioData.profile.name}
@@ -100,34 +100,34 @@ export function HeroSection() {
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-2.5 left-2.5 h-5 w-5 border-t-2 border-l-2 border-[#03E6F2]"
+                className="pointer-events-none absolute top-2.5 left-2.5 h-5 w-5 border-t-2 border-l-2 border-cyan-400/75"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-2.5 right-2.5 h-5 w-5 border-t-2 border-r-2 border-[#03E6F2]"
+                className="pointer-events-none absolute top-2.5 right-2.5 h-5 w-5 border-t-2 border-r-2 border-cyan-400/75"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-2.5 left-2.5 h-5 w-5 border-b-2 border-l-2 border-[#00F815]"
+                className="pointer-events-none absolute bottom-2.5 left-2.5 h-5 w-5 border-b-2 border-l-2 border-emerald-400/75"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-2.5 bottom-2.5 h-5 w-5 border-r-2 border-b-2 border-[#00F815]"
+                className="pointer-events-none absolute right-2.5 bottom-2.5 h-5 w-5 border-r-2 border-b-2 border-emerald-400/75"
               />
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#00F815]/20 pt-3 font-mono text-xs">
+            <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-800 pt-3.5">
               <div className="min-w-0">
-                <p className="truncate font-semibold text-[#F8F8F8]">
+                <p className="truncate font-sans text-base font-semibold text-slate-100">
                   {portfolioData.profile.name}
                 </p>
-                <p className="truncate text-[11px] text-[#03E6F2]">
-                  B.Sc. CSE (MIST) · {portfolioData.profile.location}
+                <p className="truncate text-sm text-cyan-300">
+                  B.Sc. in CSE, MIST
                 </p>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 border border-[#00F815]/40 bg-[#00F815]/10 px-2 py-1 text-[10px] text-[#00F815]">
-                <ShieldCheck className="h-3 w-3" />
-                VERIFIED
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-slate-700 bg-[#060B0F] px-2.5 py-1 text-xs text-slate-300">
+                <MapPin className="h-3.5 w-3.5 text-emerald-400" />
+                Dhaka, BD
               </span>
             </div>
           </HudCard>
