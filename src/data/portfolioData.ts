@@ -367,6 +367,7 @@ export const portfolioData = {
         "Rule-based eligibility status verification",
       ],
       githubUrl: "https://github.com/SiddiquiMN/Javaproject",
+      liveUrl: "https://siddiquimn.github.io/Javaproject/",
     },
     {
       id: "explore-360",
