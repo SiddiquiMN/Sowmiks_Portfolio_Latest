@@ -75,10 +75,10 @@ export function HeroSection() {
 
                 <div>
                   <p className="font-mono text-[11px] font-medium tracking-wider text-slate-400 uppercase">
-                    Previous Role
+                    University
                   </p>
                   <p className="mt-1 font-sans text-sm font-semibold text-slate-100 sm:text-[15px]">
-                    IT Officer, Ministry of Defence
+                    Military Institute of Science and Technology
                   </p>
                 </div>
 
