@@ -30,7 +30,7 @@ export function SkillsMatrix() {
                 {group.items.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-xs border border-slate-700/85 bg-[#060B0F] px-3 py-1.5 font-mono text-[13px] text-slate-100 transition-colors hover:border-cyan-400/55 hover:text-cyan-300"
+                    className="rounded-xs border border-slate-700/85 bg-[#060B0F] px-3 py-1.5 font-sans text-[13px] font-medium text-slate-100 transition-colors hover:border-cyan-400/55 hover:text-cyan-300"
                   >
                     {skill}
                   </span>

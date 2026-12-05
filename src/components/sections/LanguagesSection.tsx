@@ -37,7 +37,7 @@ export function LanguagesSection() {
                     {lang.name}
                   </h3>
                 </div>
-                <span className="rounded-sm border border-cyan-500/35 bg-[#060B0F] px-2.5 py-1 font-mono text-xs text-cyan-300">
+                <span className="rounded-sm border border-cyan-500/35 bg-[#060B0F] px-2.5 py-1 font-sans text-xs font-medium text-cyan-300">
                   {lang.proficiency}
                 </span>
               </div>

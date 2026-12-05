@@ -125,7 +125,9 @@ export function AchievementsSection() {
               const absOffset = Math.abs(offset);
               const isCenter = offset === 0;
               const isInternational = item.category.includes("International");
-              const isCourse = item.category.includes("Course");
+              const isCourse =
+                item.category.includes("Course") ||
+                item.category.includes("Certification");
               const Icon = isInternational
                 ? Trophy
                 : isCourse

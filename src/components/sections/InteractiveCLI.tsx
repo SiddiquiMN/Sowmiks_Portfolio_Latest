@@ -43,7 +43,7 @@ function buildOutput(raw: string): ActiveOutput | null {
       command: cmd,
       lines: [
         `${portfolioData.profile.name} (${portfolioData.profile.handle})`,
-        `${portfolioData.profile.role} — ${portfolioData.profile.educationHistory[0].institution}`,
+        `${portfolioData.profile.role}`,
       ],
     };
   }

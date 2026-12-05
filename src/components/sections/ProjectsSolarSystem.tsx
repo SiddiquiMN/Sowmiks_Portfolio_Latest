@@ -506,7 +506,7 @@ export function ProjectsSolarSystem({
                       {selectedProject.tech.map((tech) => (
                         <span
                           key={tech}
-                          className="border border-slate-700/85 bg-[#060B0F] px-2.5 py-1 font-mono text-xs text-cyan-300"
+                          className="border border-slate-700/85 bg-[#060B0F] px-2.5 py-1 font-sans text-xs font-medium text-cyan-300"
                         >
                           {tech}
                         </span>
@@ -514,7 +514,7 @@ export function ProjectsSolarSystem({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 pt-4 font-mono text-xs">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-slate-800 pt-4 font-sans text-xs">
                     {selectedProject.githubUrl ? (
                       <a
                         href={selectedProject.githubUrl}

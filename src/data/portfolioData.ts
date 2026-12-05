@@ -499,6 +499,14 @@ export const portfolioData = {
         "Secured 1st Runner-Up in the Project Showcasing segment at BUET Robo Carnival 2024 with Anchor Eye.",
     },
     {
+      id: "csl-drone-pilot-2024",
+      title: "Certified Drone Pilot — Operation & Maintenance",
+      category: "Professional Certification",
+      venue: "CSL · 2024",
+      summary:
+        "Earned certification in Drone Operation & Maintenance and qualified as a Certified Drone Pilot through CSL in 2024.",
+    },
+    {
       id: "mentors-english",
       title: "Certified English Course (80% Marks)",
       category: "Certified Course",
